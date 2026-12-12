@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <script>
+        (function () {
+            let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            try {
+                theme = localStorage.getItem('theme') || theme;
+            } catch (e) {}
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    
+    
+    <title>Sanjeev Kumar Singh — AI/ML &amp; Full-Stack Developer Portfolio</title><!-- YOUR NAME -->
+    <meta name="description" content="Portfolio of Sanjeev Kumar Singh, CSE student working in AI/ML and full-stack web development." /><!-- YOUR META DESCRIPTION -->
+    
+    <link rel="shortcut icon" href="assets/images/Hero.png" type="image/x-icon" />
+    
+    <!-- Google Fonts: Space Grotesk + Fira Code -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&display=swap" rel="stylesheet" />
+    
+    <!-- RemixIcon v4.9 -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+    
+    <!-- Swiper CSS v8.4.7 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8.4.7/swiper-bundle.min.css" />
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+    
+    
+    <!-- <div class="preloader" id="preloader" aria-label="Loading portfolio">
+        <div class="preloader__inner">
+            <div class="preloader__ring">
+                <span class="preloader__monogram">SK</span>
+            </div>
+            
+            <p class="preloader__kicker">INITIALIZING EXPERIENCE</p>
+            <h1 class="preloader__title">
+                Welcome to my <span>Portfolio</span>
+            </h1>
+            <p class="preloader__name">Sanjeev Kumar Singh</p>
+            
+            <div class="preloader__bar-wrap">
+                <div class="preloader__bar">
+                    <span class="preloader__bar-fill" id="preloader-fill"></span>
+                </div>
+                <span class="preloader__percent" id="preloader-percent">0%</span>
+            </div>
+        </div>
+    </div> -->
+    
+    <!-- ==================== CINEMATIC SPLIT-SHUTTER PRELOADER ================= -->
+    <div class="preloader" id="preloader" aria-label="Loading portfolio">
+        <!-- Top & Bottom Split Curtains -->
+        <div class="preloader__curtain preloader__curtain--top"></div>
+        <div class="preloader__curtain preloader__curtain--bottom"></div>
+        <div class="preloader__seam" aria-hidden="true"></div>
+        
+        <!-- Subtle Grid & Huge Editorial Counter -->
+        <div class="preloader__grid" aria-hidden="true"></div>
+        <div class="preloader__big-num" id="preloader-big-num" aria-hidden="true">00</div>
+        
+        <!-- Center Content -->
+        <div class="preloader__content">
+            <div class="preloader__gyro">
+                <span class="preloader__orbit preloader__orbit--outer"></span>
+                <span class="preloader__orbit preloader__orbit--inner"></span>
+                <span class="preloader__monogram">SK</span>
+            </div>
+            
+            <div class="preloader__brand">
+                <p class="preloader__kicker">AI / ML &amp; FULL-STACK PORTFOLIO</p>
+                <h1 class="preloader__name">Sanjeev Kumar <span>Singh</span></h1>
+            </div>
+            
+            <div class="preloader__hud">
+                <div class="preloader__status-row">
+                    <span class="preloader__dot"></span>
+                    <span class="preloader__status" id="preloader-status">Booting AI/ML Neural Core...</span>
+                    <span class="preloader__percent" id="preloader-percent">00%</span>
+                </div>
+                <div class="preloader__track">
+                    <span class="preloader__fill" id="preloader-fill"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cinematic DSLR Season Background (Summer -> Autumn -> Winter) -->
+    <div class="season-bg" aria-hidden="true">
+        <div class="season-photo season-photo--summer"></div>
+        <div class="season-photo season-photo--autumn"></div>
+        <div class="season-photo season-photo--winter"></div>
+        <div class="season-vignette"></div>
+        <canvas id="season-canvas"></canvas>
+    </div>
+    
+    <!-- ============================================================
+    HEADER / NAV
+    ============================================================ -->
+    <header class="header" id="header">
+        <nav class="nav container">
+            <!-- LOGO — replace Sanjeev Kumar Singh with your name -->
+            <a href="#home" class="nav__logo">
+                <span class="nav__logo-text">Sanjeev Kumar Singh</span><!-- YOUR NAME -->
+                <span class="nav__logo-dot">.</span>
+            </a>
+            
+            <!-- Desktop nav links -->
+            <ul class="nav__list" id="nav-list">
+                <li><a href="#home"       class="nav__link active-link">Home</a></li>
+                <li><a href="#about"      class="nav__link">About</a></li>
+                <li><a href="#skills"     class="nav__link">Skills</a></li>
+                <li><a href="#projects"   class="nav__link">Projects</a></li>
+                <li><a href="#experience" class="nav__link">Experience</a></li>
+                <li><a href="#education"  class="nav__link">Education</a></li>
+                <li><a href="#certifications" class="nav__link">Certifications</a></li>
+                <li><a href="#activity"       class="nav__link">Activity</a></li>
+                <li><a href="#contact"    class="nav__link">Contact</a></li>
+                
+                <!-- Close button (shown inside mobile menu drawer when open) -->
+                <div class="nav__close" id="nav-close" aria-label="Close menu">
+                    <i class="ri-close-line"></i>
+                </div>
+            </ul>
+            <!-- Theme toggle -->
+            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                <i class="ri-moon-line"></i>
+            </button>
+            
+            <!-- Hamburger (mobile) -->
+            <div class="nav__toggle" id="nav-toggle" aria-label="Open menu">
+                <i class="ri-menu-line"></i>
+            </div>
+        </nav>
+    </header>
+    
+    <!-- ============================================================
+    MAIN
+    ============================================================ -->
+    <main class="main">
+        
+        <!-- ==================== HERO SECTION ===================== -->
+        <section class="home section" id="home">
+            <!-- Animated background dots (pure CSS) -->
+            <div class="home__particles" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            
+            <div class="home__container container grid">
+                <!-- Left: text content -->
+                <div class="home__data">
+                    <span class="home__greeting">Hello, I'm</span>
+                    
+                    <!-- YOUR NAME — replace below -->
+                    <h1 class="home__name">Sanjeev Kumar Singh</h1><!-- YOUR NAME -->
+                    
+                    <!-- YOUR ROLE / TAGLINE — replace below -->
+                    <h2 class="home__role">CSE Student &nbsp;|&nbsp; <span class="accent">AI/ML &amp; Full-Stack Developer</span></h2>
+                    
+                    <!-- ONE LINE INTRO — replace below -->
+                    <p class="home__intro">Building AI/ML solutions and full-stack web apps with <span class="accent">Python · React · Node.js · MongoDB</span></p>
+                    
+                    <div class="home__buttons">
+                        <a href="#projects" class="btn btn--primary">
+                            <i class="ri-eye-line"></i> View Projects
+                        </a>
+                        <!-- Replace href="#" with your actual CV link -->
+                        <a href="assets/docs/Sanjeev Kumar Singh_Resume.pdf" class="btn btn--outline" download><!-- YOUR CV LINK -->
+                            <i class="ri-download-line"></i> Download CV
+                        </a>
+                    </div>
+                    
+                    <!-- Social links — replace # with your actual URLs -->
+                    <div class="home__socials">
+                        <a href="https://github.com/SanjeevKumar2005" class="home__social-link" target="_blank" rel="noopener" aria-label="GitHub"><!-- YOUR GITHUB URL -->
+                            <i class="ri-github-line"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/sanjeev-kumar-singh-7b0350358" class="home__social-link" target="_blank" rel="noopener" aria-label="LinkedIn"><!-- YOUR LINKEDIN URL -->
+                            <i class="ri-linkedin-box-line"></i>
+                        </a>
+                        <a href="https://www.instagram.com/its.sanjeevkumarsingh/" class="home__social-link" target="_blank" rel="noopener" aria-label="Instagram">
+                            <i class="ri-instagram-line"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@officialsanjeevfacts" class="home__social-link" target="_blank" rel="noopener" aria-label="YouTube">
+                            <i class="ri-youtube-line"></i>
+                        </a>
+                        <a href="https://discord.gg/ukwHumuA" class="home__social-link" target="_blank" rel="noopener" aria-label="Discord">
+                            <i class="ri-discord-line"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Right: decorative fake code block -->
+                <div class="home__code-block" aria-hidden="true">
+                    <div class="code-block__header">
+                        <span class="code-block__dot dot--red"></span>
+                        <span class="code-block__dot dot--yellow"></span>
+                        <span class="code-block__dot dot--green"></span>
+                        <span class="code-block__filename">portfolio.js</span>
+                    </div>
+                    <!-- prettier-ignore -->
+                    <!-- prettier-ignore -->
+                    <pre class="code-block__body" id="code-typing"><code><span class="c-kw">const</span> <span class="c-var">developer</span> = {
+                        <span class="c-key">name</span>: <span class="c-str">"Sanjeev Kumar Singh"</span>,
+                        <span class="c-key">focus</span>: [<span class="c-str">"AI/ML"</span>, <span class="c-str">"Full-Stack"</span>],
+                        <span class="c-key">skills</span>: [<span class="c-str">"Python"</span>, <span class="c-str">"React"</span>, <span class="c-str">"Node.js"</span>, <span class="c-str">"MongoDB"</span>],
+                        <span class="c-key">available</span>: <span class="c-bool">true</span>,
+                    };
+                    
+                    <span class="c-fn">console</span>.<span class="c-fn">log</span>(<span class="c-str">"Let's build!"</span>);</code></pre>
+                </div>
+            </div>
+            
+            <!-- Scroll-down indicator -->
+            <a href="#about" class="home__scroll">
+                <i class="ri-arrow-down-s-line"></i>
+            </a>
+        </section>
+        
+        <!-- ==================== ABOUT SECTION ==================== -->
+        <section class="about section" id="about">
+            <div class="container">
+                <span class="section__subtitle">ABOUT ME</span>
+                <h2 class="section__title">Who Am <span>I?</span></h2>
+                
+                <div class="about__container grid">
+                    <div class="about-book-dock">
+                        <div class="about-book-3d" id="about-book-trigger" role="button" tabindex="0" aria-label="Open Sanjeev About Dossier Book">
+                            <div class="about-book-3d__spine"></div>
+                            <div class="about-book-3d__pages"></div>
+                            <div class="about-book-3d__cover">
+                                <span class="about-book-3d__tag">DOSSIER // 2026</span>
+                                <img src="assets/images/My passport size photo.png" alt="Sanjeev Kumar Singh" class="about-book-3d__avatar">
+                                <h3 class="about-book-3d__title">Sanjeev Kumar Singh</h3>
+                                <p class="about-book-3d__sub">AI/ML &amp; Full-Stack Engineer</p>
+                                <div class="about-book-3d__pills">
+                                    <span>B.Tech CSE</span>
+                                    <span>IBM</span>
+                                    <span>Microsoft</span>
+                                </div>
+                                <span class="about-book-3d__hint">Click to open book &rarr;</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    
+                    <!-- Right: about text + stats -->
+                    <div class="about__data">
+                        <p class="about__description">
+                            <!-- YOUR ABOUT ME — write 3-4 lines about yourself -->
+                            I'm Sanjeev, a final-year B.Tech Computer Science student at Sityog
+                            Institute of Technology, Aurangabad, graduating in 2027. I work across
+                            AI/ML and full-stack web development, with internships at IBM and
+                            Microsoft Elevate × AICTE. I enjoy building practical software, from
+                            a salary prediction model to a campus emergency system built in a
+                            24-hour hackathon. I'm looking for software development opportunities
+                            where I can learn fast and contribute from day one.
+                        </p>
+                        
+                        <!-- Stats row — replace numbers with your own -->
+                        <div class="about__stats">
+                            <div class="about__stat-box">
+                                <span class="about__stat-num">3<span class="accent">+</span></span><!-- YOUR PROJECT COUNT -->
+                                <span class="about__stat-label">Projects</span>
+                            </div>
+                            <div class="about__stat-box">
+                                <span class="about__stat-num">12<span class="accent">+</span></span><!-- YOUR TECH COUNT -->
+                                <span class="about__stat-label">Technologies</span>
+                            </div>
+                            <div class="about__stat-box">
+                                <!-- e.g. 7th Semester -->
+                                <span class="about__stat-num">7<span class="accent">th</span></span><!-- YOUR SEMESTER -->
+                                <span class="about__stat-label">Semester</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Replace href="#" with your actual CV link -->
+                        <a href="assets/docs/Sanjeev Kumar Singh_Resume.pdf" class="btn btn--primary" download><!-- YOUR CV LINK -->
+                            <i class="ri-download-line"></i> Download CV
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ==================== SKILLS SECTION =================== -->
+        <section class="skills section" id="skills">
+            <div class="container">
+                <span class="section__subtitle">MY SKILLS</span>
+                <h2 class="section__title">My <span>Skills</span></h2>
+                
+                <div class="skill-hub" id="skill-hub" aria-label="Skills diagram">
+                    <svg class="hub-lines" id="hub-lines" aria-hidden="true"></svg>
+                    
+                    <!-- Kya banata hoon -->
+                    <div class="hub-outputs">
+                        <div class="hub-out" style="--i:0"><i class="ri-robot-line"></i><span>AI / ML Models</span></div>
+                        <div class="hub-out" style="--i:1"><i class="ri-window-line"></i><span>Web Apps</span></div>
+                        <div class="hub-out" style="--i:2"><i class="ri-bar-chart-box-line"></i><span>Dashboards</span></div>
+                        <div class="hub-out" style="--i:3"><i class="ri-database-2-line"></i><span>Databases</span></div>
+                    </div>
+                    
+                    <div class="hub-core" id="hub-core"><span>SK</span></div>
+                    
+                    <!-- Kya use karta hoon -->
+                    <div class="hub-inputs">
+                        <div class="hub-tile" style="--i:0"><i class="ri-code-s-slash-line"></i><span>Python</span></div>
+                        <div class="hub-tile" style="--i:1"><i class="ri-cpu-line"></i><span>Machine Learning</span></div>
+                        <div class="hub-tile" style="--i:2"><i class="ri-reactjs-line"></i><span>React</span></div>
+                        <div class="hub-tile" style="--i:3"><i class="ri-nodejs-line"></i><span>Node.js</span></div>
+                        <div class="hub-tile" style="--i:4"><i class="ri-leaf-line"></i><span>MongoDB</span></div>
+                        <div class="hub-tile" style="--i:5"><i class="ri-database-2-line"></i><span>SQL</span></div>
+                        <div class="hub-tile" style="--i:6"><i class="ri-javascript-line"></i><span>JavaScript</span></div>
+                        <div class="hub-tile" style="--i:7"><i class="ri-cup-line"></i><span>Java</span></div>
+                        <div class="hub-tile" style="--i:8"><i class="ri-code-box-line"></i><span>C++</span></div>
+                        <div class="hub-tile" style="--i:9"><i class="ri-html5-line"></i><span>HTML / CSS</span></div>
+                        <div class="hub-tile" style="--i:10"><i class="ri-bar-chart-box-line"></i><span>Power BI</span></div>
+                        <div class="hub-tile" style="--i:11"><i class="ri-git-branch-line"></i><span>Git &amp; GitHub</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ==================== PROJECTS SECTION ================= -->
+        <section class="projects section" id="projects">
+            <div class="container">
+                <span class="section__subtitle">MY PROJECTS</span>
+                <h2 class="section__title">Things I've <span>Built</span></h2>
+                <p class="section__description">Here are some of my recent projects.</p>
+                
+                <!-- Swiper carousel -->
+                <div class="swiper projects__swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="project__card">
+                                <div class="project__img-wrap">
+                                    <img src="assets/images/Empolyee Salary Prediction.png" alt="Employee Salary Prediction" class="project__img" />
+                                    <span class="project__tag">AI / ML</span>
+                                </div>
+                                <div class="project__info">
+                                    <span class="project__date"><i class="ri-calendar-line"></i> Apr 2025</span>
+                                    <h3 class="project__title">Employee Salary Prediction</h3>
+                                    <p class="project__desc">Machine learning model that predicts employee salaries from demographic and organizational data, built during the IBM internship.</p>
+                                    <p class="project__tech"><i class="ri-stack-line"></i> <strong>Tech:</strong> Python, Machine Learning</p>
+                                    <div class="project__links">
+                                        <a href="https://github.com/Sachin2501/Employee_salary_prediction" class="btn btn--sm btn--outline" target="_blank" rel="noopener">
+                                            <i class="ri-github-line"></i> GitHub
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="project__card">
+                                <div class="project__img-wrap">
+                                    <img src="assets/images/Sales Analysis Amazon Dashboard.png" alt="Amazon Sales Analysis" class="project__img" />
+                                    <span class="project__tag">Data Visualization</span>
+                                </div>
+                                <div class="project__info">
+                                    <span class="project__date"><i class="ri-calendar-line"></i> Mar 2026</span>
+                                    <h3 class="project__title">Amazon Sales Analysis</h3>
+                                    <p class="project__desc">Power BI dashboard analyzing 89,000+ rows of Amazon sales data, built as the capstone of the Microsoft Elevate internship.</p>
+                                    <p class="project__tech"><i class="ri-stack-line"></i> <strong>Tech:</strong> Power BI, Python, Pandas, NumPy</p>
+                                    <div class="project__links">
+                                        <a href="https://github.com/SanjeevKumar2005/Amazon-Sales-Analysis-PowerBI" class="btn btn--sm btn--outline" target="_blank" rel="noopener">
+                                            <i class="ri-github-line"></i> GitHub
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="project__card">
+                                <div class="project__img-wrap">
+                                    <img src="assets/images/PG-life-Project.png" alt="PG-Life" class="project__img" />
+                                    <span class="project__tag">Web App</span>
+                                </div>
+                                <div class="project__info">
+                                    <span class="project__date"><i class="ri-calendar-line"></i> Dec 2024</span>
+                                    <h3 class="project__title">PG-Life</h3>
+                                    <p class="project__desc">A full-stack web application designed to help students and working professionals find and book affordable Paying Guest (PG) accommodations easily.</p>
+                                    <p class="project__tech"><i class="ri-stack-line"></i> <strong>Tech:</strong> HTML, CSS, JavaScript, PHP, MySQL</p>
+                                    <div class="project__links">
+                                        <a href="https://github.com/SanjeevKumar2005/PG-Life-Project" class="btn btn--sm btn--outline" target="_blank" rel="noopener">
+                                            <i class="ri-github-line"></i> GitHub
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Add more swiper-slide project cards here -->
+                        
+                    </div>
+                    
+                    <!-- Swiper navigation -->
+                    <div class="swiper-button-next projects__next"><i class="ri-arrow-right-s-line"></i></div>
+                    <div class="swiper-button-prev projects__prev"><i class="ri-arrow-left-s-line"></i></div>
+                    <div class="swiper-pagination projects__pagination"></div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ==================== EXPERIENCE SECTION =============== -->
+        <section class="experience section" id="experience">
+            <div class="container">
+                <span class="section__subtitle">EXPERIENCE</span>
+                <h2 class="section__title">Work Experience & <span>Internships</span></h2>
+                
+                <!-- Tabs -->
+                <div class="experience__tabs">
+                    <button class="exp-tab active" data-target="all">All</button>
+                    <button class="exp-tab" data-target="ai-ml">AI & Data</button>
+                    <button class="exp-tab" data-target="web-dev">Web & Full Stack</button>
+                </div>
+                
+                <div class="experience__wrapper">
+                    
+                    <!-- AI & Data Section -->
+                    <div class="exp-category exp-filter-item" data-category="ai-ml">
+                        <h3 class="exp-col-title"><i class="ri-robot-line"></i> AI & Machine Learning Internships</h3>
+                        <div class="exp-grid">
+                            
+                            <!-- Card 1: Power BI -->
+                            <div class="exp-card">
+                                <h4 class="exp-title">Power BI Intern - Business Applications</h4>
+                                <span class="exp-company"><i class="ri-building-line"></i> Microsoft Elevate x AICTE</span>
+                                <span class="exp-date"><i class="ri-calendar-line"></i> Feb 2026 - Mar 2026 (2 mos)</span>
+                                <ul class="exp-list">
+                                    <li>Completed a 4-week internship on Power BI under the Emerging Technologies track.</li>
+                                    <li>Building interactive dashboards and reports using Power BI.</li>
+                                    <li>Connecting and transforming data from multiple sources for actionable insights.</li>
+                                </ul>
+                                <div class="exp-tags">
+                                    <span>Power BI</span><span>Business Intelligence</span><span>Data Visualization</span>
+                                </div>
+                                <a href="assets/images/Power-BI_certificate.png" class="btn btn--cert open-cert-modal"
+                                data-title="Power BI Intern - Business Applications"
+                                data-subtitle="Microsoft Elevate x AICTE • Feb 2026 - Mar 2026"
+                                data-img="assets/images/Power-BI_certificate.png"
+                                data-pdf="assets/docs/Power-BI.pdf">View Certificate</a>
+                            </div>
+                            
+                            <!-- Card 2: IBM AI Intern -->
+                            <div class="exp-card">
+                                <h4 class="exp-title">Artificial Intelligence Intern</h4>
+                                <span class="exp-company"><i class="ri-building-line"></i> IBM</span>
+                                <span class="exp-date"><i class="ri-calendar-line"></i> June 2025 - July 2025 (2 mos)</span>
+                                <ul class="exp-list">
+                                    <li>Worked on Artificial Intelligence (AI) projects.</li>
+                                    <li>Gained practical experience in Software Infrastructure and Software Design.</li>
+                                    <li>Applied AI concepts to solve engineering problems.</li>
+                                </ul>
+                                <div class="exp-tags">
+                                    <span>Artificial Intelligence</span><span>Engineering</span>
+                                </div>
+                                <a href="assets/images/Artificial Intelligence & Machine Learing.png" class="btn btn--cert open-cert-modal"
+                                data-title="Artificial Intelligence Intern"
+                                data-subtitle="IBM • June 2025 - July 2025"
+                                data-img="assets/images/Artificial Intelligence & Machine Learing.png"
+                                data-pdf="assets/docs/Artificial Intelligence & Machine Learing.pdf">View Certificate</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Web Development Section -->
+                    <div class="exp-category exp-filter-item" data-category="web-dev">
+                        <h3 class="exp-col-title"><i class="ri-code-s-slash-line"></i> Web & Full Stack Internships</h3>
+                        <div class="exp-grid">
+                            
+                            <!-- Card 3: Internshala Trainee -->
+                            <div class="exp-card">
+                                <h4 class="exp-title">Job Preparation Trainee</h4>
+                                <span class="exp-company"><i class="ri-building-line"></i> Internshala Trainings</span>
+                                <span class="exp-date"><i class="ri-calendar-line"></i> Feb 2025 - Mar 2025 (2 mos)</span>
+                                <ul class="exp-list">
+                                    <li>Completed a 4-week Internship & Job Preparation training.</li>
+                                    <li>Scored 90% in the final assessment; recognized as a Top Performer.</li>
+                                </ul>
+                                <div class="exp-tags">
+                                    <span>HTML</span><span>CSS</span><span>React.js</span>
+                                </div>
+                                <a href="assets/images/Internship & Job Preparation(4-weeks).png" class="btn btn--cert open-cert-modal"
+                                data-title="Job Preparation Trainee"
+                                data-subtitle="Internshala Trainings • Feb 2025 - Mar 2025"
+                                data-img="assets/images/Internship & Job Preparation(4-weeks).png"
+                                data-pdf="assets/docs/Internship & Job Preparation Training - Certificate of Completion (4-weeks).pdf">View Certificate</a>
+                            </div>
+                            
+                            <!-- Card 4: Internshala Web Dev -->
+                            <div class="exp-card">
+                                <h4 class="exp-title">Web Development Training</h4>
+                                <span class="exp-company"><i class="ri-building-line"></i> Internshala Trainings</span>
+                                <span class="exp-date"><i class="ri-calendar-line"></i> Feb 2025 (1 mo)</span>
+                                <ul class="exp-list">
+                                    <li>Completed an 8-week Web Development training.</li>
+                                    <li>Built a final project applying full-stack concepts. Scored 67%.</li>
+                                </ul>
+                                <div class="exp-tags">
+                                    <span>HTML</span><span>CSS</span><span>PHP</span>
+                                </div>
+                                <a href="assets/images/Web Development(8-weeks).png" class="btn btn--cert open-cert-modal"
+                                data-title="Web Development Training"
+                                data-subtitle="Internshala Trainings • Feb 2025"
+                                data-img="assets/images/Web Development(8-weeks).png"
+                                data-pdf="assets/docs/Web Development Training - Certificate of Completion (8-weeks).pdf">View Certificate</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <!-- ==================== EDUCATION SECTION =================== -->
+        <section class="education section" id="education">
+            <div class="container">
+                <span class="section__subtitle">EDUCATION</span>
+                <h2 class="section__title">Academic <span>Background</span></h2>
+                
+                <div class="edu-grid">
+                    
+                    <div class="edu-card">
+                        <div class="edu-icon">
+                            <i class="ri-graduation-cap-line"></i>
+                        </div>
+                        <div class="edu-content">
+                            <span class="edu-date"><i class="ri-calendar-line"></i> 2023 — 2027</span>
+                            <h3 class="edu-degree">B.Tech in Computer Science &amp; Engineering</h3>
+                            <h4 class="edu-institute">Sityog Institute of Technology, Aurangabad</h4>
+                            <p class="edu-desc">Currently pursuing my degree with a focus on AI/ML and Full-Stack development. Current CGPA: <strong>7.93</strong>.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="edu-card">
+                        <div class="edu-icon">
+                            <i class="ri-book-open-line"></i>
+                        </div>
+                        <div class="edu-content">
+                            <span class="edu-date"><i class="ri-calendar-line"></i> 2022</span>
+                            <h3 class="edu-degree">Intermediate in Science</h3>
+                            <h4 class="edu-institute">Bihar School Examination Board (BSEB), Patna</h4>
+                            <p class="edu-desc">Percentage: <strong>60%</strong></p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <!-- ==================== CERTIFICATIONS SECTION =================== -->
+        <section class="certifications section" id="certifications">
+            <div class="container">
+                <span class="section__subtitle">CERTIFICATIONS</span>
+                <h2 class="section__title">Licenses &amp; <span>Certifications</span></h2>
+                
+                <div class="cert-tabs">
+                    <button class="cert-tab active" data-filter="all">All</button>
+                    <button class="cert-tab" data-filter="ai">AI & ML</button>
+                    <button class="cert-tab" data-filter="data">Data & Cloud</button>
+                    <button class="cert-tab" data-filter="web">Web Dev</button>
+                    <button class="cert-tab" data-filter="soft">Soft Skills</button>
+                </div>
+                
+                <div class="cert-grid">
+                    
+                    <!-- 1. ISRO AI/ML -->
+                    <div class="cert-card" data-category="ai">
+                        <h4 class="cert-title">AI/ML for Geodata Analytics</h4>
+                        <span class="cert-issuer">IIRS, ISRO</span>
+                        <span class="cert-date"><i class="ri-calendar-line"></i> Aug 2026</span>
+                        <a href="assets/images/AIML for Geodata Analytics.png" class="btn btn--cert open-cert-modal"
+                        data-title="AI/ML for Geodata Analytics"
+                        data-subtitle="IIRS, ISRO • Aug 2026"
+                        data-img="assets/images/AIML for Geodata Analytics.png">View Certificate</a>
+                    </div>
+                    
+                    <!-- 2. Oracle Agentic AI -->
+                    <div class="cert-card" data-category="ai">
+                        <h4 class="cert-title">Agentic AI Certified Foundations Associate</h4>
+                        <span class="cert-issuer">Oracle University</span>
+                        <span class="cert-date"><i class="ri-calendar-line"></i> Jul 2026</span>
+                        <a href="assets/images/Agentic AI.png" class="btn btn--cert open-cert-modal"
+                        data-title="Agentic AI Certified Foundations Associate"
+                        data-subtitle="Oracle University • Jul 2026"
+                        data-img="assets/images/Agentic AI.png">View Certificate</a>
+                    </div>
+                    
+                    <!-- 3. Google Prompting -->
+                    <div class="cert-card" data-category="ai">
+                        <h4 class="cert-title">Google Prompting Essentials</h4>
+                        <span class="cert-issuer">Google, Coursera</span>
+                        <span class="cert-date"><i class="ri-calendar-line"></i> Jul 2026</span>
+                        <a href="assets/images/Google Prompting Essential.png" class="btn btn--cert open-cert-modal"
+                        data-title="Google Prompting Essentials"
+                        data-subtitle="Google, Coursera • Jul 2026"
+                        data-img="assets/images/Google Prompting Essential.png">View Certificate</a>
+                    </div>
+                    
+                    <!-- 4. Google AI Essentials -->
+                    <div class="cert-card" data-category="ai">
+                        <h4 class="cert-title">Google AI Essentials (5 courses)</h4>
+                        <span class="cert-issuer">Google, Coursera</span>
+                        <span class="cert-date"><i class="ri-calendar-line"></i> Jun 2026</span>
+                        <a href="assets/images/Google AI Essentials.png" class="btn btn--cert open-cert-modal"
+                        data-title="Google AI Essentials"
+                        data-subtitle="Google, Coursera • Jun 2026"
+                        data-img="assets/images/Google AI Essentials.png">View Certificate</a>
+                    </div>
+                    
+                    <!-- 5. ISRO Climate Change -->
+                    <div class="cert-card" data-category="data">
+                        <h4 class="cert-title">Climate Change Induced Disasters</h4>
+                        <span class="cert-issuer">IIRS, ISRO</span>
+                        <span class="cert-date"><i class="ri-calendar-line"></i> Jun 2026</span>
+                        <a href="assets/images/Climate Change.png" class="btn btn--cert open-cert-modal"
+                        data-title="Climate Change Induced Disasters"
+                        data-subtitle="IIRS, ISRO • Jun 2026"
+                        data-img="assets/images/Climate Change.png">View Certificate</a>
+                    </div>
+                    
+                    <!-- 6. Infosys Springboard -->
+                    <div class="cert-card" data-category="ai">
+                        <h4 class="cert-title">Artificial Intelligence Primer & GenAI</h4>
+                        <span class="cert-issuer">Infosys Springboard</span>
+                        <span class="cert-date"><i class="ri-calendar-line"></i> May 2026</span>
+                        <a href="assets/images/AI Primer.png" class="btn btn--cert open-cert-modal"
+                        data-title="AI Primer & Principles of Generative AI"
+                        data-subtitle="Infosys Springboard • May 2026"
+                        data-img="assets/images/AI Primer.png">View Certificate</a>
+                    </div>
+                    
+                    <!-- 7. SFJ GenAI -->
+                    <div class="cert-card" data-category="ai">
+                        <h4 class="cert-title">Introduction to Generative AI (15 Hours)</h4>
+                        <span class="cert-issuer">SFJ Business Solutions, Skill India</span>
+                        <span class="cert-date"><i class="ri-calendar-line"></i> 2026</span>
+                        <a href="assets/images/Introduction to Gen AI.png" class="btn btn--cert open-cert-modal"
+                        data-title="Introduction to Generative AI"
+                        data-subtitle="SFJ Business Solutions • 2026"
+                        data-img="assets/images/Introduction to Gen AI.png">View Certificate</a>
+                    </div>
+                    
+                    <!-- 8. Reliance Frontend -->
+                    <div class="cert-card" data-category="web">
+                        <h4 class="cert-title">Front-end Web Development (240 Hours)</h4>
+                        <span class="cert-issuer">Reliance Foundation, Skill India</span>
+                        <span class="cert-date"><i class="ri-calendar-line"></i> May 2025</span>
+                        <a href="assets/images/Reliance Front End Development.png" class="btn btn--cert open-cert-modal"
+                        data-title="Front-end Web Development"
+                        data-subtitle="Reliance Foundation • May 2025"
+                        data-img="assets/images/Reliance Front End Development.png">View Certificate</a>
+                    </div>
+                    
+                    <!-- 9. NSDC Web Design -->
+                    <div class="cert-card" data-category="web">
+                        <h4 class="cert-title">Web Design & Development</h4>
+                        <span class="cert-issuer">NSDC, Skill India</span>
+                        <span class="cert-date"><i class="ri-calendar-line"></i> Jul 2026</span>
+                        <a href="assets/images/WEb Design & Development.png" class="btn btn--cert open-cert-modal"
+                        data-title="Web Design & Development"
+                        data-subtitle="NSDC, Skill India • Jul 2026"
+                        data-img="assets/images/WEb Design & Development.png">View Certificate</a>
+                    </div>
+                    
+                    <!-- 10. TCS Communication -->
+                    <div class="cert-card" data-category="soft">
+                        <h4 class="cert-title">Communication Skills</h4>
+                        <span class="cert-issuer">TCS iON (Tata Consultancy Services)</span>
+                        <span class="cert-date"><i class="ri-calendar-line"></i> Jul 2026</span>
+                        <a href="assets/images/TCS Comucation.png" class="btn btn--cert open-cert-modal"
+                        data-title="Communication Skills"
+                        data-subtitle="TCS iON • Jul 2026"
+                        data-img="assets/images/TCS Comucation.png">View Certificate</a>
+                    </div>
+                    
+                    <!-- 11. GeeksforGeeks Snowflake -->
+                    <div class="cert-card" data-category="data">
+                        <h4 class="cert-title">Intro to Snowflake for Devs & Data Scientists</h4>
+                        <span class="cert-issuer">GeeksforGeeks</span>
+                        <span class="cert-date"><i class="ri-calendar-line"></i> 2026</span>
+                        <a href="assets/images/GeeksforGeeks.png" class="btn btn--cert open-cert-modal"
+                        data-title="Intro to Snowflake"
+                        data-subtitle="GeeksforGeeks • 2026"
+                        data-img="assets/images/GeeksforGeeks.png">View Certificate</a>
+                    </div>
+                    
+                    <!-- 12. IBM AI Fundamentals -->
+                    <div class="cert-card" data-category="ai">
+                        <h4 class="cert-title">Artificial Intelligence Fundamentals</h4>
+                        <span class="cert-issuer">IBM SkillsBuild</span>
+                        <span class="cert-date"><i class="ri-calendar-line"></i> Jul 2025</span>
+                        <a href="assets/images/IBM AI Fundamentals.png" class="btn btn--cert open-cert-modal"
+                        data-title="Artificial Intelligence Fundamentals"
+                        data-subtitle="IBM SkillsBuild • Jul 2025"
+                        data-img="assets/images/IBM AI Fundamentals.png">View Certificate</a>
+                    </div>
+                    
+                    <!-- 13. Internshala Web Dev -->
+                    <div class="cert-card" data-category="web">
+                        <h4 class="cert-title">Web Development Training (8 Weeks)</h4>
+                        <span class="cert-issuer">Internshala Trainings</span>
+                        <span class="cert-date"><i class="ri-calendar-line"></i> Feb 2025</span>
+                        <a href="assets/images/Web Development(8-weeks).png" class="btn btn--cert open-cert-modal"
+                        data-title="Web Development Training"
+                        data-subtitle="Internshala Trainings • Feb 2025"
+                        data-img="assets/images/Web Development(8-weeks).png">View Certificate</a>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <!-- ==================== ACTIVITY / GITHUB CONTRIBUTIONS ================= -->
+        <section class="activity section" id="activity">
+            <div class="container">
+                <!-- Centered Heading -->
+                <div class="activity__head">
+                    <span class="section__subtitle">ACTIVITY</span>
+                    <h2 class="section__title activity__title">
+                        <span class="activity__title-icon"><i class="ri-git-branch-line"></i></span>
+                        GitHub <span>Contributions</span>
+                    </h2>
+                    <p class="section__description activity__subtitle">
+                        Real-time open source updates, repository commits, and daily contribution activity fetched live from GitHub.
+                    </p>
+                </div>
+                
+                <!-- 1. Profile Summary Banner Card -->
+                <div class="gh-profile-card">
+                    <div class="gh-profile__left">
+                        <img src="assets/images/My passport size photo.png" alt="Sanjeev Kumar Singh" class="gh-profile__avatar" id="gh-avatar" />
+                        <div class="gh-profile__info">
+                            <div class="gh-profile__name-row">
+                                <h3 class="gh-profile__name" id="gh-name">Sanjeev Kumar Singh</h3>
+                                <a href="https://github.com/SanjeevKumar2005" target="_blank" rel="noopener" class="gh-profile__handle">@SanjeevKumar2005</a>
+                            </div>
+                            <p class="gh-profile__bio" id="gh-bio">CSE Student | Aspiring AI/ML &amp; Full-Stack Web Developer</p>
+                            <span class="gh-profile__loc" id="gh-location">
+                                <i class="ri-map-pin-line"></i> Sasaram, Bihar, India
+                            </span>
+                            <div class="gh-profile__actions">
+                                <button type="button" class="gh-btn gh-btn--ghost" id="gh-refresh-btn">
+                                    <i class="ri-refresh-line"></i> Refresh
+                                </button>
+                                <a href="https://github.com/SanjeevKumar2005" target="_blank" rel="noopener" class="gh-btn gh-btn--primary">
+                                    <i class="ri-github-fill"></i> View Profile
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="gh-profile__stats">
+                        <div class="gh-stat-box">
+                            <span class="gh-stat-num" id="gh-repos">--</span>
+                            <span class="gh-stat-label">REPOSITORIES</span>
+                        </div>
+                        <div class="gh-stat-box">
+                            <span class="gh-stat-num" id="gh-followers">--</span>
+                            <span class="gh-stat-label">FOLLOWERS</span>
+                        </div>
+                        <div class="gh-stat-box">
+                            <span class="gh-stat-num" id="gh-contribs">--</span>
+                            <span class="gh-stat-label">YEARLY CONTRIBS</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 2. Two-Column Layout: Recent Activity + Active Repos & Habit -->
+                <div class="gh-layout">
+                    <!-- Left Column: Recent Activity -->
+                    <div class="gh-col">
+                        <div class="gh-col__head">
+                            <h3 class="gh-col__title">
+                                <i class="ri-pulse-line"></i> Recent Activity
+                            </h3>
+                            <div class="gh-filters" id="gh-filters">
+                                <button type="button" class="gh-filter active" data-filter="all">All (<span id="cnt-all">0</span>)</button>
+                                <button type="button" class="gh-filter" data-filter="push">Pushes (<span id="cnt-push">0</span>)</button>
+                                <button type="button" class="gh-filter" data-filter="create">Created (<span id="cnt-create">0</span>)</button>
+                                <button type="button" class="gh-filter" data-filter="other">Other (<span id="cnt-other">0</span>)</button>
+                            </div>
+                        </div>
+                        
+                        <div class="gh-events-list" id="gh-events-list">
+                            <div class="gh-empty">Loading live GitHub activity...</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Active Repositories + Contribution Habit -->
+                    <div class="gh-col">
+                        <div class="gh-col__head">
+                            <h3 class="gh-col__title">
+                                <i class="ri-book-mark-line"></i> Active Repositories
+                            </h3>
+                        </div>
+                        
+                        <div class="gh-repos-list" id="gh-repos-list">
+                            <div class="gh-empty">Loading repositories...</div>
+                        </div>
+                        
+                        <!-- Contribution Habit Card -->
+                        <div class="gh-habit-card">
+                            <div class="gh-habit__head">
+                                <div>
+                                    <h4 class="gh-habit__title">Contribution Habit</h4>
+                                    <p class="gh-habit__sub" id="gh-habit-sub">Syncing contributions · Last 6 weeks shown</p>
+                                </div>
+                                <span class="gh-live-badge"><i class="gh-live-dot"></i> Live Sync</span>
+                            </div>
+                            <div class="gh-habit-grid" id="gh-habit-grid">
+                                <div class="gh-empty">Loading contribution graph...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ==================== INTERACTIVE SUITE: JD MATCH & VISITOR WALL ================= -->
+        <section class="suite section" id="suite">
+            <div class="container">
+                <div class="suite__head">
+                    <div>
+                        <span class="section__subtitle">INTERACTIVE LAB</span>
+                        <h2 class="section__title">Recruiter Tools &amp; <span>Visitor Wall</span></h2>
+                    </div>
+                    <button type="button" class="btn btn--outline" id="open-terminal-btn">
+                        <i class="ri-terminal-box-line"></i> Open CLI Terminal <kbd class="suite-kbd">Ctrl `</kbd>
+                    </button>
+                </div>
+                
+                <div class="suite__grid">
+                    <!-- 1. AI JD Match Analyzer -->
+                    <div class="suite__card">
+                        <div class="suite__card-head">
+                            <h3><i class="ri-radar-line"></i> AI Role-Fit Analyzer</h3>
+                            <span class="suite__badge">Live AI</span>
+                        </div>
+                        <p class="suite__desc">Paste a job title or description to get an instant match score, aligned skills, and recommended projects.</p>
+                        
+                        <form id="jd-match-form" class="jd-form">
+                            <textarea id="jd-input" class="jd-textarea" rows="3" placeholder="e.g. Looking for a Full-Stack / AI-ML Intern skilled in Python, React, Node.js, MongoDB, and Data Analytics..." required minlength="8"></textarea>
+                            <div class="jd-actions">
+                                <button type="button" class="jd-preset" data-jd="AI/ML Intern skilled in Python, Machine Learning, Pandas, NumPy, Power BI and RAG workflows.">AI/ML Intern</button>
+                                <button type="button" class="jd-preset" data-jd="MERN Full-Stack Developer Intern with React, Node.js, Express, MongoDB, REST APIs, and JavaScript.">MERN Intern</button>
+                                <button type="submit" class="btn btn--primary btn--sm" id="jd-submit-btn">
+                                    <i class="ri-sparkling-2-line"></i> Analyze Fit
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div class="jd-result" id="jd-result" hidden>
+                            <div class="jd-score-row">
+                                <div class="jd-score-ring" id="jd-score-num">0%</div>
+                                <p class="jd-verdict" id="jd-verdict"></p>
+                            </div>
+                            <div class="jd-tags" id="jd-skills"></div>
+                            <div class="jd-projects" id="jd-projects"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2. Live MongoDB Visitor Wall (Guestbook) -->
+                    <div class="suite__card">
+                        <div class="suite__card-head">
+                            <h3><i class="ri-quill-pen-line"></i> Live Visitor Wall</h3>
+                            <span class="suite__badge">MongoDB</span>
+                        </div>
+                        <p class="suite__desc">Leave a quick note or feedback — saved live in MongoDB for future visitors.</p>
+                        
+                        <form id="gb-form" class="gb-form">
+                            <div class="gb-row">
+                                <input type="text" id="gb-name" class="gb-input" placeholder="Your Name" required minlength="2" maxlength="50" />
+                                <input type="text" id="gb-role" class="gb-input" placeholder="Role (e.g. Recruiter, Dev)" maxlength="60" />
+                            </div>
+                            <div class="gb-row gb-row--submit">
+                                <input type="text" id="gb-msg" class="gb-input" placeholder="Drop a 1-line note..." required minlength="5" maxlength="220" />
+                                <button type="submit" class="btn btn--primary btn--sm" id="gb-submit-btn">Post</button>
+                            </div>
+                            <span class="gb-status" id="gb-status"></span>
+                        </form>
+                        
+                        <div class="gb-list" id="gb-list">
+                            <div class="gb-empty">Loading live visitor notes...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ==================== CONTACT SECTION ================= -->
+        <section class="contact section" id="contact">
+            <div class="container">
+                <span class="section__subtitle">CONTACT ME</span>
+                <h2 class="section__title">Let's <span>Connect</span></h2>
+                
+                <div class="contact__container grid">
+                    
+                    <!-- Left: contact info cards -->
+                    <div class="contact__info">
+                        
+                        <div class="contact__card">
+                            <i class="ri-mail-line contact__card-icon"></i>
+                            <div>
+                                <h4 class="contact__card-title">Email</h4>
+                                <!-- YOUR EMAIL -->
+                                <a href="mailto:sanjeevksingh.dev@gmail.com" class="contact__card-link">sanjeevksingh.dev@gmail.com</a><!-- YOUR EMAIL -->
+                            </div>
+                        </div>
+                        
+                        <div class="contact__card">
+                            <i class="ri-linkedin-box-line contact__card-icon"></i>
+                            <div>
+                                <h4 class="contact__card-title">LinkedIn</h4>
+                                <!-- YOUR LINKEDIN URL -->
+                                <a href="https://www.linkedin.com/in/sanjeev-kumar-singh-7b0350358" class="contact__card-link" target="_blank" rel="noopener">linkedin.com/in/sanjeev-kumar-singh-7b0350358</a><!-- YOUR LINKEDIN -->
+                            </div>
+                        </div>
+                        
+                        <div class="contact__card">
+                            <i class="ri-github-line contact__card-icon"></i>
+                            <div>
+                                <h4 class="contact__card-title">GitHub</h4>
+                                <!-- YOUR GITHUB URL -->
+                                <a href="https://github.com/SanjeevKumar2005" class="contact__card-link" target="_blank" rel="noopener">github.com/SanjeevKumar2005</a><!-- YOUR GITHUB -->
+                            </div>
+                        </div>
+                        
+                        <div class="contact__card">
+                            <i class="ri-map-pin-line contact__card-icon"></i>
+                            <div>
+                                <h4 class="contact__card-title">Location</h4>
+                                <!-- YOUR LOCATION -->
+                                <span class="contact__card-link">Sasaram, Bihar, India</span><!-- YOUR LOCATION -->
+                            </div>
+                        </div>
+                        
+                    </div>
+                    
+                    <!-- Right: contact form -->
+                    <form class="contact__form" id="contact-form">
+                        <div class="form__group">
+                            <label for="name" class="form__label">Your Name</label>
+                            <input type="text" id="name" name="user_name" class="form__input" placeholder="Sanjeev Kumar Singh" autocomplete="name" required />
+                        </div>
+                        
+                        <div class="form__group">
+                            <label for="email" class="form__label">Your Email</label>
+                            <input type="email" id="email" name="user_email" class="form__input" placeholder="sanjeevkumar@example.com" autocomplete="email" required />
+                        </div>
+                        
+                        <div class="form__group">
+                            <label for="message" class="form__label">Message</label>
+                            <textarea id="message" name="message" class="form__input form__textarea" rows="5" placeholder="Hi, I'd love to connect..." required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn--primary btn--full" id="form-btn">
+                            <i class="ri-send-plane-line"></i> Send Message
+                        </button>
+                        
+                        <!-- Form status messages -->
+                        <p class="form__status form__status--success" id="form-success" style="display:none;">
+                            <i class="ri-checkbox-circle-line"></i> Message sent successfully!
+                        </p>
+                        <p class="form__status form__status--error" id="form-error" style="display:none;">
+                            <i class="ri-error-warning-line"></i> Something went wrong. Please try again.
+                        </p>
+                    </form>
+                    
+                </div>
+            </div>
+        </section>
+        <!-- ============================================================
+        CERTIFICATE MODAL (Popup)
+        ============================================================ -->
+        <div class="cert-modal" id="certificate-modal">
+            <div class="cert-modal__content">
+                <!-- Modal Header -->
+                <div class="cert-modal__header">
+                    <div class="cert-modal__title-wrap">
+                        <h3 class="cert-modal__title" id="modal-title">Certificate Title</h3>
+                        <p class="cert-modal__subtitle" id="modal-subtitle">Company Name • Date</p>
+                    </div>
+                    <div class="cert-modal__actions">
+                        <!-- Image View Button (PDF ki jagah) -->
+                        <a href="#" id="view-img-btn" target="_blank" class="cert-btn cert-btn--icon" title="View Full Image">
+                            <i class="ri-image-line"></i> View Full
+                        </a>
+                        <button class="cert-btn cert-btn--icon" title="Zoom" id="zoom-btn"><i class="ri-zoom-in-line"></i> Zoom</button>
+                        <button class="cert-btn cert-btn--close" id="close-modal" title="Close"><i class="ri-close-line"></i></button>
+                    </div>
+                </div>
+                
+                <!-- Modal Body -->
+                <div class="cert-modal__body">
+                    <img src="" alt="Certificate" class="cert-modal__img" id="modal-img">
+                </div>
+                
+                <!-- Modal Footer -->
+                <div class="cert-modal__footer">
+                    <!-- Download Image Button -->
+                    <a href="#" download class="cert-btn cert-btn--download" id="download-btn">
+                        <i class="ri-download-2-line"></i> Download Image
+                    </a>
+                    <button class="cert-btn cert-btn--close-text" id="close-modal-btn">Close</button>
+                </div>
+            </div>
+        </div>
+        
+    </main>
+    
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="footer">
+        <div class="footer__container container grid">
+            
+            <!-- Left: branding -->
+            <div class="footer__brand">
+                <!-- YOUR NAME -->
+                <a href="#home" class="footer__logo">Sanjeev Kumar Singh<span>.</span></a><!-- YOUR NAME -->
+                <!-- YOUR TAGLINE -->
+                <p class="footer__tagline">AI/ML &amp; Full-Stack Developer | CSE Student</p><!-- YOUR TAGLINE -->
+            </div>
+            
+            <!-- Center: quick links -->
+            <nav class="footer__nav">
+                <a href="#home"       class="footer__link">Home</a>
+                <a href="#about"      class="footer__link">About</a>
+                <a href="#skills"     class="footer__link">Skills</a>
+                <a href="#projects"   class="footer__link">Projects</a>
+                <a href="#experience" class="footer__link">Experience</a>
+                <a href="#education"  class="footer__link">Education</a>
+                <a href="#certifications" class="footer__link">Certifications</a>
+                <a href="#activity"       class="footer__link">Activity</a>
+                <a href="#contact"    class="footer__link">Contact</a>
+            </nav>
+            
+            <!-- Right: socials -->
+            <div class="footer__socials">
+                <a href="https://github.com/SanjeevKumar2005" class="footer__social" target="_blank" rel="noopener" aria-label="GitHub">
+                    <i class="ri-github-line"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/sanjeev-kumar-singh-7b0350358" class="footer__social" target="_blank" rel="noopener" aria-label="LinkedIn">
+                    <i class="ri-linkedin-box-line"></i>
+                </a>
+                <a href="https://www.youtube.com/@officialsanjeevfacts" class="footer__social" target="_blank" rel="noopener" aria-label="YouTube">
+                    <i class="ri-youtube-line"></i>
+                </a>
+            </div>
+            
+        </div>
+        
+        <div class="footer__bottom">
+            <p class="footer__copy">
+                <!-- YOUR NAME -->
+                &copy; <span id="footer-year"></span> Sanjeev Kumar Singh. All Rights Reserved.<!-- YOUR NAME -->
+            </p>
+        </div>
+    </footer>
+    
+    <!-- ============================================================
+    SCROLL-UP BUTTON
+    ============================================================ -->
+    <a href="#home" class="scrollup" id="scroll-up" aria-label="Scroll to top">
+        <i class="ri-arrow-up-line"></i>
+    </a>
+    
+    <!-- ==================== DYNAMIC ISLAND: VOICE AI + LIVE PULSE + QUICK PING ================= -->
+    <div class="ai-island" id="ai-island" aria-label="Interactive Portfolio AI Dock">
+        <!-- Expanded Drawer -->
+        <div class="ai-island__panel" id="ai-island-panel" aria-hidden="true">
+            <div class="ai-island__head">
+                <div class="ai-island__brand">
+                    <span class="ai-island__orb"></span>
+                    <div>
+                        <strong class="ai-island__title">Sanjeev AI Concierge</strong>
+                        <span class="ai-island__sub" id="ai-backend-status">Connecting live backend...</span>
+                    </div>
+                </div>
+                <div class="ai-island__head-actions">
+                    <button type="button" class="ai-voice-btn" id="ai-voice-toggle" aria-label="Toggle voice reply" title="Voice ON (Click to mute)">
+                        <i class="ri-volume-up-line" id="ai-voice-icon"></i>
+                    </button>
+                    <button type="button" class="ai-island__close" id="ai-island-close" aria-label="Close AI Dock">
+                        <i class="ri-close-line"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mode Switcher: Ask AI vs Quick Ping -->
+            <div class="ai-island__tabs">
+                <button type="button" class="ai-tab active" data-tab="chat">
+                    <i class="ri-sparkling-2-line"></i> Ask AI
+                </button>
+                <button type="button" class="ai-tab" data-tab="ping">
+                    <i class="ri-send-plane-line"></i> Quick Ping
+                </button>
+            </div>
+            
+            <!-- TAB 1: Voice AI Chat -->
+            <div class="ai-tab-pane is-active" id="ai-pane-chat">
+                <div class="ai-island__reply" id="ai-island-reply">
+                    <p id="ai-island-text">Hi! I'm Sanjeev's live voice assistant. Type or speak in English to ask about projects, skills, certifications, or hiring.</p>
+                    <div class="ai-island__action-wrap" id="ai-island-action"></div>
+                </div>
+                
+                <div class="ai-island__chips">
+                    <button type="button" class="ai-chip" data-query="What are Sanjeev's AI/ML and Full-Stack skills?"><i class="ri-cpu-line"></i> Skills</button>
+                    <button type="button" class="ai-chip" data-query="Tell me about Sanjeev's best projects."><i class="ri-rocket-line"></i> Projects</button>
+                    <button type="button" class="ai-chip" data-query="Why should a recruiter hire Sanjeev?"><i class="ri-sparkling-2-line"></i> Why Hire?</button>
+                    <button type="button" class="ai-chip" data-action="resume"><i class="ri-file-download-line"></i> Resume</button>
+                    <button type="button" class="ai-chip" data-action="cycle-season"><i class="ri-contrast-drop-2-line"></i> Season</button>
+                </div>
+                
+                <form class="ai-island__form" id="ai-island-form" autocomplete="off">
+                    <i class="ri-sparkling-line ai-island__form-icon"></i>
+                    <input
+                    type="text"
+                    id="ai-island-input"
+                    class="ai-island__input"
+                    placeholder="Ask or speak in English..."
+                    />
+                    <button type="button" class="ai-mic-btn" id="ai-mic-btn" aria-label="Ask by voice" title="Speak now">
+                        <i class="ri-mic-line"></i>
+                    </button>
+                    <button type="submit" class="ai-island__send" id="ai-send-btn" aria-label="Send">
+                        <i class="ri-arrow-up-line"></i>
+                    </button>
+                </form>
+            </div>
+            
+            <!-- TAB 2: Direct Quick Ping -> /api/contact (MongoDB + Gmail) -->
+            <div class="ai-tab-pane" id="ai-pane-ping">
+                <form class="ai-ping-form" id="ai-ping-form">
+                    <div class="ai-ping-row">
+                        <input type="text" id="ping-name" class="ai-ping-input" placeholder="Your Name" required />
+                        <input type="email" id="ping-email" class="ai-ping-input" placeholder="Your Email" required />
+                    </div>
+                    <textarea id="ping-msg" class="ai-ping-input ai-ping-textarea" rows="3" placeholder="Quick message (min 10 characters) — saves to MongoDB & emails Sanjeev..." required minlength="10"></textarea>
+                    <div class="ai-ping-foot">
+                        <span class="ai-ping-status" id="ping-status"></span>
+                        <button type="submit" class="ai-action-btn" id="ping-submit-btn">
+                            <i class="ri-send-plane-fill"></i> Send Ping
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Compact Floating Dynamic Island Pill -->
+        <div class="ai-island__pill" id="ai-island-pill">
+            <button type="button" class="ai-pill__season" id="ai-pill-season" title="Click to switch season">
+                <span class="ai-pill__dot"></span>
+                <i class="ri-sun-line" id="ai-season-icon"></i>
+                <span id="ai-season-label">Summer</span>
+            </button>
+            
+            <span class="ai-pill__divider" aria-hidden="true"></span>
+            
+            <!-- Live MongoDB Views + Interactive Clap Pulse -->
+            <div class="ai-pill__metrics" title="Live views synced with MongoDB">
+                <span class="ai-metric"><i class="ri-eye-line"></i> <b id="live-views">--</b></span>
+                <button type="button" class="ai-clap-btn" id="live-clap-btn" title="Send appreciation (saved live to MongoDB)">
+                    <i class="ri-sparkling-fill"></i> <b id="live-claps">--</b>
+                </button>
+            </div>
+            
+            <span class="ai-pill__divider ai-hide-sm" aria-hidden="true"></span>
+            
+            <button type="button" class="ai-pill__trigger" id="ai-island-toggle">
+                <i class="ri-sparkling-2-fill"></i>
+                <span>Ask AI</span>
+                <kbd>Ctrl K</kbd>
+            </button>
+        </div>
+    </div>
+    
+    <!-- ==================== SYSTEM ARCHITECTURE MODAL ================= -->
+    <div class="arch-modal" id="arch-modal" aria-hidden="true">
+        <div class="arch-modal__box">
+            <div class="arch-modal__head">
+                <div>
+                    <span class="arch-modal__kicker">SYSTEM ARCHITECTURE</span>
+                    <h3 class="arch-modal__title" id="arch-title">Project Architecture</h3>
+                </div>
+                <button type="button" class="arch-modal__close" id="arch-close" aria-label="Close">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="arch-flow" id="arch-flow"></div>
+            <div class="arch-details">
+                <p><strong>Problem Solved:</strong> <span id="arch-problem"></span></p>
+                <p><strong>Key Engineering Highlight:</strong> <span id="arch-highlight"></span></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ==================== INTERACTIVE DEVELOPER TERMINAL (Ctrl + `) ================= -->
+    <div class="dev-term" id="dev-term" aria-hidden="true">
+        <div class="dev-term__window">
+            <div class="dev-term__bar">
+                <div class="dev-term__dots">
+                    <span class="dot--red"></span><span class="dot--yellow"></span><span class="dot--green"></span>
+                </div>
+                <span class="dev-term__title">sanjeev@portfolio:~ (type "help")</span>
+                <button type="button" class="dev-term__close" id="dev-term-close" aria-label="Close terminal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <div class="dev-term__output" id="dev-term-output"></div>
+            <form class="dev-term__form" id="dev-term-form" autocomplete="off">
+                <span class="dev-term__prompt">visitor@sanjeev:~$</span>
+                <input type="text" id="dev-term-input" class="dev-term__input" placeholder="help | whoami | skills | ls projects | resume | clear" />
+            </form>
+        </div>
+    </div>
+    
+    <!-- Swiper JS v8.4.7 -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8.4.7/swiper-bundle.min.js"></script>
+    
+    <!-- ScrollReveal v4.0.9 -->
+    <script src="https://unpkg.com/scrollreveal@4.0.9/dist/scrollreveal.min.js"></script>
+    
+    <!-- Main JS (ALWAYS LAST) -->
+    <script src="js/main.js"></script>
+    
+    
+    
+    
+    <!-- 3D INTERACTIVE ABOUT ME FLIP-BOOK MODAL -->
+    <div class="book-stage" id="about-book-stage" aria-hidden="true">
+        <div class="book-stage__backdrop" id="book-stage-close-bg"></div>
+        <div class="book-stage__dialog">
+            <button type="button" class="book-stage__close" id="book-stage-close" aria-label="Close Book">&times;</button>
+            
+            <div class="flipbook" id="about-flipbook" data-step="0">
+                <!-- Base Right Sheet (Final Back Inside) -->
+                <div class="flipbook__base-right">
+                    <div class="book-page book-page--ruled">
+                        <span class="book-page__num">04 // ARSENAL &amp; VISION</span>
+                        <h4>Core Technical Stack</h4>
+                        <ul class="book-page__list">
+                            <li><strong>AI &amp; Data:</strong> Python, Scikit-Learn, RAG Pipelines, Agentic AI, Power BI (DAX)</li>
+                            <li><strong>Full-Stack:</strong> React, Node.js, Express, MongoDB Atlas, REST APIs, SQL</li>
+                            <li><strong>Core CS:</strong> Java (DSA), C++, Git &amp; GitHub</li>
+                        </ul>
+                        <div class="book-page__quote">
+                            &ldquo;Focused on turning raw data and LLMs into fast, reliable products.&rdquo;
+                        </div>
+                        <div class="book-page__footer">
+                            <button type="button" class="book-page__btn" id="book-close-finish">Close Dossier &check;</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Leaf 2: Inner Spread (Pages 02 & 03) -->
+                <div class="flipbook__leaf" id="book-leaf-2" style="z-index: 2;">
+                    <div class="flipbook__face flipbook__face--front book-page book-page--ruled">
+                        <span class="book-page__num">02 // INTERNSHIPS &amp; IMPACT</span>
+                        <h4>Industry Experience</h4>
+                        <div class="book-page__entry">
+                            <strong>Microsoft Elevate &times; AICTE</strong>
+                            <small>Power BI Intern &middot; Feb &ndash; Mar 2026</small>
+                            <p>Cleaned 89,000+ e-commerce rows via Python ETL and built executive KPI dashboards.</p>
+                        </div>
+                        <div class="book-page__entry">
+                            <strong>IBM</strong>
+                            <small>Artificial Intelligence Intern &middot; Jun &ndash; Jul 2025</small>
+                            <p>Engineered end-to-end ML salary prediction pipelines with feature tuning.</p>
+                        </div>
+                        <span class="book-page__tap">Click page to flip &rarr;</span>
+                    </div>
+                    
+                    <div class="flipbook__face flipbook__face--back book-page book-page--ruled">
+                        <span class="book-page__num">03 // HIGHLIGHTS</span>
+                        <h4>By The Numbers</h4>
+                        <div class="book-page__metrics">
+                            <div><strong>3+</strong><span>Production Apps</span></div>
+                            <div><strong>89k+</strong><span>Rows Modeled</span></div>
+                            <div><strong>12+</strong><span>Core Tools</span></div>
+                            <div><strong>2027</strong><span>B.Tech CSE</span></div>
+                        </div>
+                        <p class="book-page__note">Built projects spanning Employee Salary Prediction, Amazon Sales Analytics, PG-Life, and this Agentic AI Portfolio.</p>
+                        <span class="book-page__tap">&larr; Click left page to go back</span>
+                    </div>
+                </div>
+                
+                <!-- Leaf 1: Hardcover Front + Page 01 Inside -->
+                <div class="flipbook__leaf" id="book-leaf-1" style="z-index: 3;">
+                    <div class="flipbook__face flipbook__face--front book-cover-front">
+                        <span class="book-cover-front__top">PORTFOLIO DOSSIER // 2026</span>
+                        <div class="book-cover-front__emblem">SK.</div>
+                        <h3>Sanjeev Kumar Singh</h3>
+                        <p class="book-cover-front__role">AI/ML &amp; Full-Stack Developer</p>
+                        <div class="book-cover-front__line"></div>
+                        <span class="book-cover-front__meta">Sasaram, Bihar &middot; B.Tech CSE (2023&ndash;2027)</span>
+                        <span class="book-cover-front__cta">Click cover to open &rarr;</span>
+                    </div>
+                    
+                    <div class="flipbook__face flipbook__face--back book-page book-page--ruled">
+                        <span class="book-page__num">01 // ABOUT ME</span>
+                        <h4>Who I Am</h4>
+                        <p>I&apos;m <strong>Sanjeev Kumar Singh</strong>, a Computer Science undergraduate passionate about building intelligent AI/ML systems and full-stack web applications.</p>
+                        <p>From predictive machine learning pipelines to interactive MERN + Gemini voice interfaces, I love engineering software that feels crisp, fast, and genuinely useful.</p>
+                        <div class="book-page__entry">
+                            <strong>Education</strong>
+                            <small>Sityog Institute of Technology &middot; B.Tech CSE (2023&ndash;2027)</small>
+                        </div>
+                        <span class="book-page__tap">&larr; Click to close cover</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="book-stage__controls">
+                <button type="button" class="book-nav-btn" id="book-prev-btn">&larr; Prev Page</button>
+                <span class="book-stage__indicator" id="book-step-label">Cover &middot; Click book to open</span>
+                <button type="button" class="book-nav-btn" id="book-next-btn">Next Page &rarr;</button>
+            </div>
+        </div>
+    </div>
+    
+    
+</body>
+</html>
