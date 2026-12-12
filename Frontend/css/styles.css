@@ -1,13 +1,7 @@
-/* ============================================================
-GOOGLE FONTS
-============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
 
-/* ============================================================
-CSS VARIABLES — Modern Dark Dev Theme
-============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap');
 :root {
-    /* Matte Charcoal + Subtle Gold Tokens */
+    
     --bg-primary:       #09090B;
     --bg-card:          #121215;
     --bg-card-hover:    #18181C;
@@ -21,7 +15,7 @@ CSS VARIABLES — Modern Dark Dev Theme
     --accent-gold-tint: rgba(229, 184, 92, 0.12);
     --text-on-gold:     #09090B;
 
-    /* Base Theme Mapping (Light Mode Default Safe) */
+    
     --color-bg:         #fcfcfc;
     --color-surface:    #ffffff;
     --color-surface-2:  #f4f4f5;
@@ -33,15 +27,15 @@ CSS VARIABLES — Modern Dark Dev Theme
     --color-border:     #e4e4e7;
     --color-header:     rgba(252, 252, 252, 0.92);
 
-    /* Flat Surfaces (No Muddy Gradients) */
+    
     --gradient-accent:  var(--accent-gold);
     --gradient-card:    var(--bg-card);
 
     
-    /* Typography */
+    
     --font-body:   'Space Grotesk', sans-serif;
     --font-code:   'Fira Code', monospace;
-    
+    --font-heading: 'Instrument Serif', serif;
     --fs-xs:   0.75rem;
     --fs-sm:   0.875rem;
     --fs-base: 1rem;
@@ -58,33 +52,29 @@ CSS VARIABLES — Modern Dark Dev Theme
     --fw-semi:    600;
     --fw-bold:    700;
     
-    /* Spacing */
+    
     --section-padding: 7rem 0 4rem;
     
-    /* Border radius */
+    
     --radius-sm: 0.5rem;
     --radius-md: 1rem;
     --radius-lg: 1.5rem;
     --radius-xl: 2rem;
     
-    /* Shadows */
+    
     --shadow-card: 0 4px 32px rgba(202, 163, 78, 0.08);
     --shadow-glow: 0 0 24px rgba(202, 163, 78, 0.25);
     
-    /* Transitions */
+    
     --transition: all 0.3s ease;
     
-    /* Layout */
+    
     --container-width: 1200px;
     --header-height: 4rem;
     --z-tooltip:  10;
     --z-fixed:    100;
     --z-overlay:  200;
 }
-
-/* ============================================================
-BASE RESET
-============================================================ */
 *, *::before, *::after {
     margin: 0;
     padding: 0;
@@ -137,10 +127,6 @@ button {
 input, textarea {
     font-family: inherit;
 }
-
-/* ============================================================
-REUSABLE / UTILITY
-============================================================ */
 .container {
     max-width: var(--container-width);
     margin: 0 auto;
@@ -191,9 +177,6 @@ REUSABLE / UTILITY
     color: var(--color-accent);
 }
 
-/* ============================================================
-BUTTONS
-============================================================ */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -240,9 +223,6 @@ BUTTONS
     justify-content: center;
 }
 
-/* ============================================================
-HEADER / NAV
-============================================================ */
 .header {
     position: fixed;
     top: 0;
@@ -256,6 +236,7 @@ HEADER / NAV
 
 .header.scroll-header {
     background: var(--color-header);
+    -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
     border-bottom: 1px solid var(--color-border);
     box-shadow: 0 2px 24px rgba(0,0,0,0.3);
@@ -337,9 +318,7 @@ HEADER / NAV
 .nav__toggle:hover { color: var(--color-accent); }
 .nav__close:hover  { color: var(--color-accent); }
 
-/* ============================================================
-HOME / HERO
-============================================================ */
+
 .home {
     position: relative;
     min-height: 100vh;
@@ -353,7 +332,7 @@ HOME / HERO
     background-attachment: fixed;
 }
 
-/* Animated gradient background */
+
 .home::before {
     content: '';
     position: absolute;
@@ -364,7 +343,7 @@ HOME / HERO
     pointer-events: none;
 }
 
-/* Animated particle dots (pure CSS) */
+
 .home__particles {
     position: absolute;
     inset: 0;
@@ -479,7 +458,7 @@ HOME / HERO
     transform: translateY(-3px);
 }
 
-/* Scroll down indicator */
+
 .home__scroll {
     position: absolute;
     bottom: 2rem;
@@ -503,7 +482,7 @@ HOME / HERO
     50%       { transform: translateX(-50%) translateY(8px); }
 }
 
-/* Fake code block decoration */
+
 .home__code-block {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -552,21 +531,19 @@ HOME / HERO
     word-break: break-word;
 }
 
-/* Syntax highlighting */
-.c-kw   { color: #c792ea; }  /* const / let */
-.c-var  { color: #82aaff; }  /* variable name */
-.c-key  { color: #f07178; }  /* object key */
-.c-str  { color: #c3e88d; }  /* string */
-.c-bool { color: #ff9cac; }  /* boolean */
-.c-fn   { color: var(--color-accent); } /* function */
 
-/* ============================================================
-ABOUT
-============================================================ */
+.c-kw   { color: #c792ea; }
+.c-var  { color: #82aaff; }
+.c-key  { color: #f07178; }
+.c-str  { color: #c3e88d; }
+.c-bool { color: #ff9cac; }
+.c-fn   { color: var(--color-accent); }
+
+
 .about {
     background: var(--color-bg);
-    /* Background image + heavy dark overlay (Text ki readability ke liye) */
-    background-image: linear-gradient(rgba(11, 8, 6, 0.95), rgba(11, 8, 6, 0.95)), url('../assets/images/Aboutbg.jpg'); /* Apni 3rd photo ka naam yahan daalein */
+    
+    background-image: linear-gradient(rgba(11, 8, 6, 0.95), rgba(11, 8, 6, 0.95)), url('../assets/images/Aboutbg.jpg'); 
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -660,9 +637,6 @@ ABOUT
     text-transform: uppercase;
 }
 
-/* ============================================================
-SKILLS
-============================================================ */
 .skills {
     background: var(--color-surface);
     position: relative;
@@ -726,7 +700,7 @@ SKILLS
     text-align: center;
 }
 
-/* Featured MERN core cards — highlighted border + glow */
+
 .skill__card--featured {
     border-color: rgba(202, 163, 78, 0.4);
     background: linear-gradient(135deg, #1a120d 0%, #241711 100%);
@@ -755,7 +729,7 @@ SKILLS
     font-weight: var(--fw-semi);
 }
 
-/* MERN badge strip above skills grid */
+
 .skills__mern-banner {
     display: flex;
     align-items: center;
@@ -780,12 +754,10 @@ SKILLS
     color: var(--color-accent);
 }
 
-/* ============================================================
-PROJECTS
-============================================================ */
+
 .projects {
     background: var(--color-bg);
-    /* Pura section dark overlay ke saath */
+    
     background-image: linear-gradient(rgba(11, 8, 6, 0.88), rgba(11, 8, 6, 0.88)), url('../assets/images/Libarary.jpg');
     background-size: cover;
     background-position: center;
@@ -798,7 +770,7 @@ PROJECTS
     margin-bottom: 2rem;
 }
 
-/* Swiper overrides */
+
 .projects__swiper {
     padding: 1rem 0 3.5rem !important;
     overflow: visible;
@@ -902,7 +874,7 @@ PROJECTS
     margin-top: 0.5rem;
 }
 
-/* Swiper custom nav/pagination */
+
 .swiper-button-next.projects__next,
 .swiper-button-prev.projects__prev {
     width: 2.75rem;
@@ -950,9 +922,6 @@ PROJECTS
     border-radius: 2px;
 }
 
-/* ============================================================
-EXPERIENCE — TIMELINE
-============================================================ */
 .experience {
     background: var(--color-surface);
     background-image: linear-gradient(rgba(11, 8, 6, 0.9), rgba(11, 8, 6, 0.9)), url('../assets/images/services-bg.png');
@@ -980,7 +949,7 @@ EXPERIENCE — TIMELINE
     border-bottom: 1px solid var(--color-border);
 }
 
-/* Timeline */
+
 .timeline {
     position: relative;
     padding-left: 2rem;
@@ -1063,15 +1032,12 @@ EXPERIENCE — TIMELINE
     margin-top: 0.3rem;
 }
 
-/* ============================================================
-CONTACT
-============================================================ */
 .contact {
     background: var(--color-bg);
-    /* Yahan overlay thoda aur dark (0.95) rakha hai taaki form padhne me dikkat na ho */
+    
     background-image: linear-gradient(rgba(11, 8, 6, 0.95), rgba(11, 8, 6, 0.95)), url('../assets/images/Typewriter.jpg');
     background-size: cover;
-    background-position: bottom; /* Image ka bottom part focus me rahega */
+    background-position: bottom; 
     background-attachment: fixed;
     background-repeat: no-repeat;
 }
@@ -1133,7 +1099,7 @@ CONTACT
     color: var(--color-accent);
 }
 
-/* Contact form */
+
 .contact__form {
     display: flex;
     flex-direction: column;
@@ -1201,9 +1167,6 @@ CONTACT
     color: #ff5050;
 }
 
-/* ============================================================
-FOOTER
-============================================================ */
 .footer {
     background: var(--color-surface);
     border-top: 1px solid var(--color-border);
@@ -1293,9 +1256,6 @@ FOOTER
     color: var(--color-muted);
 }
 
-/* ============================================================
-SCROLL-UP BUTTON
-============================================================ */
 .scrollup {
     position: fixed;
     right: 1.5rem;
@@ -1324,9 +1284,6 @@ SCROLL-UP BUTTON
 }
 
 
-/* ============================================================
-RESPONSIVE — TABLET (768px – 1149px)
-============================================================ */
 @media (max-width: 1149px) {
     :root {
         --fs-4xl: 3rem;
@@ -1380,9 +1337,6 @@ RESPONSIVE — TABLET (768px – 1149px)
     }
 }
 
-/* ============================================================
-RESPONSIVE — MOBILE (< 768px)
-============================================================ */
 @media (max-width: 767px) {
     :root {
         --fs-4xl: 2.25rem;
@@ -1391,7 +1345,7 @@ RESPONSIVE — MOBILE (< 768px)
         --section-padding: 5rem 0 3rem;
     }
     
-    /* Mobile nav */
+    
     .nav__list {
         position: fixed;
         top: 0;
@@ -1406,6 +1360,7 @@ RESPONSIVE — MOBILE (< 768px)
         padding: 5rem 2rem 2rem;
         transition: right 0.4s ease;
         z-index: var(--z-overlay);
+        -webkit-backdrop-filter: blur(16px);
         backdrop-filter: blur(16px);
     }
     
@@ -1434,7 +1389,7 @@ RESPONSIVE — MOBILE (< 768px)
         z-index: calc(var(--z-overlay) + 1);
     }
     
-    /* Show close only when .nav__list has show-menu */
+    
     .nav__list.show-menu .nav__close,
     .nav__list.show-menu ~ .nav__close {
         display: flex;
@@ -1444,7 +1399,7 @@ RESPONSIVE — MOBILE (< 768px)
         display: none;
     }
     
-    /* Home */
+    
     .home__container {
         grid-template-columns: 1fr;
         text-align: center;
@@ -1456,35 +1411,35 @@ RESPONSIVE — MOBILE (< 768px)
     
     .home__code-block { font-size: var(--fs-xs); }
     
-    /* About */
+    
     .about__container { grid-template-columns: 1fr; }
     .about__stats     { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
     
-    /* Skills */
+    
     .skills__grid {
         grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
         gap: 0.75rem;
     }
     
-    /* Projects */
+    
     .swiper-button-next.projects__next,
     .swiper-button-prev.projects__prev {
         display: none;
     }
     
-    /* Experience */
+    
     .experience__grid {
         grid-template-columns: 1fr;
         gap: 2rem;
     }
     
-    /* Contact */
+    
     .contact__container {
         grid-template-columns: 1fr;
         gap: 2.5rem;
     }
     
-    /* Footer */
+    
     .footer__container {
         grid-template-columns: 1fr;
         text-align: center;
@@ -1493,17 +1448,13 @@ RESPONSIVE — MOBILE (< 768px)
     .footer__socials { justify-content: center; }
     .footer__nav     { justify-content: center; }
 
-        /* Scroll up */
+        
     .scrollup {
         right: 1rem;
         bottom: 4.5rem;
     }
 }
 
-    
-/* ============================================================
-SCROLLBAR STYLING
-============================================================ */
 ::-webkit-scrollbar {
     width: 6px;
 }
@@ -1521,14 +1472,11 @@ SCROLLBAR STYLING
     background: var(--color-accent);
 }
 
-/* ============================================================
-SELECTION
-============================================================ */
 ::selection {
     background: rgba(202, 163, 78, 0.25);
     color: var(--color-white);
 }
-/* Light theme fixes */
+
 .home__name { color: #211908; text-shadow: none; }
 .section__subtitle { color: #8a6a1f; }
 .btn--primary { color: #1f160a; }
@@ -1539,9 +1487,7 @@ SELECTION
 .footer { background: #1f160a; }
 .footer__tagline, .footer__link, .footer__copy { color: #cfc6b2; }
 .footer__logo { color: #fcfcfc; }
-/* ============================================================
-THEME TOGGLE BUTTON
-============================================================ */
+
 .theme-toggle {
     display: flex;
     align-items: center;
@@ -1565,12 +1511,10 @@ THEME TOGGLE BUTTON
     .theme-toggle { margin-left: auto; margin-right: 1rem; }
 }
 
-/* Light mode: featured skill cards fix */
+
 .skill__card--featured { background: #f6efdf; }
 
-/* ============================================================
-DARK THEME
-============================================================ */
+
 [data-theme="dark"] {
     --color-bg:          #0b0806;
     --color-surface:     #1a120d;
@@ -1602,9 +1546,9 @@ h1, h2, .section__title, .home__name {
 }
 .code-block__body { color: #e8e0cc; }
 @media (max-width: 767px) {
-    /* Pehle se jo code hai uske saath yeh add karein */
+    
     .code-block__body {
-        font-size: 0.75rem; /* Mobile par font chhota */
+        font-size: 0.75rem; 
         padding: 1rem;
     }
 }
@@ -1620,9 +1564,7 @@ h1, h2, .section__title, .home__name {
     .home__socials { flex-wrap: wrap; justify-content: center; }
     .about__stat-num { font-size: var(--fs-xl); }
 }
-/* ============================================================
-NEW EXPERIENCE / INTERNSHIPS SECTION
-============================================================ */
+
 .experience__tabs {
     display: flex;
     justify-content: center;
@@ -1653,7 +1595,7 @@ NEW EXPERIENCE / INTERNSHIPS SECTION
     border-color: var(--color-accent);
 }
 
-/* Hide/Show Content */
+
 .experience__content {
     display: none;
 }
@@ -1676,16 +1618,16 @@ NEW EXPERIENCE / INTERNSHIPS SECTION
     gap: 0.5rem;
 }
 
-/* Grid Layout - Screen ki poori width use karne ke liye */
+
 .exp-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); /* Flexible Grid */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
     gap: 2rem;
     width: 100%;
-    justify-content: center; /* Center me laane ke liye */
+    justify-content: center; 
 }
 
-/* Card Styling - Equal Height */
+
 .exp-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -1696,13 +1638,13 @@ NEW EXPERIENCE / INTERNSHIPS SECTION
     gap: 1rem;
     transition: var(--transition);
     height: 100%;
-    max-width: 100%; /* Screen se bahar na jaye */
+    max-width: 100%; 
 }
 
-/* Mobile ke liye */
+
 @media (max-width: 768px) {
     .exp-grid {
-        grid-template-columns: 1fr; /* Mobile par ek ke neeche ek */
+        grid-template-columns: 1fr; 
     }
 }
 
@@ -1759,40 +1701,38 @@ NEW EXPERIENCE / INTERNSHIPS SECTION
     border: 1px solid rgba(202, 163, 78, 0.3);
 }
 
-/* Certificate Button (Golden Outline Style) */
+
 .btn--cert {
     display: flex;
     justify-content: center;
     align-items: center;
     width: 100%;
-    background: transparent; /* Transparent background */
-    color: var(--color-accent); /* Golden text */
+    background: transparent; 
+    color: var(--color-accent); 
     padding: 0.6rem;
     border-radius: var(--radius-sm);
     font-size: var(--fs-sm);
     font-weight: var(--fw-medium);
     transition: var(--transition);
-    border: 1px solid var(--color-border); /* Light golden border */
+    border: 1px solid var(--color-border); 
     cursor: pointer;
 }
 
 .btn--cert:hover {
-    background: var(--gradient-accent); /* Hover par golden fill */
-    color: #1f160a; /* Dark text */
+    background: var(--gradient-accent);
+    color: #1f160a;
     border-color: transparent;
     box-shadow: var(--shadow-glow);
     transform: translateY(-2px);
 }
-/* ============================================================
-CERTIFICATE MODAL CSS
-============================================================ */
+
 .cert-modal {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100vh;
-    background: rgba(0, 0, 0, 0.85); /* Dark Overlay */
+    background: rgba(0, 0, 0, 0.85); 
     backdrop-filter: blur(8px);
     z-index: 9999;
     display: flex;
@@ -1809,7 +1749,7 @@ CERTIFICATE MODAL CSS
 }
 
 .cert-modal__content {
-    background: #111827; /* Dark Blue/Grey Background */
+    background: #111827; 
     width: 90%;
     max-width: 900px;
     border-radius: 12px;
@@ -1826,7 +1766,7 @@ CERTIFICATE MODAL CSS
     transform: translateY(0);
 }
 
-/* Header */
+
 .cert-modal__header {
     display: flex;
     justify-content: space-between;
@@ -1853,29 +1793,29 @@ CERTIFICATE MODAL CSS
     gap: 0.5rem;
 }
 
-/* Body */
+
 .cert-modal__body {
     padding: 2rem;
     display: flex;
     justify-content: center;
-    align-items: flex-start; /* Upar se start hoga */
+    align-items: flex-start; 
     background: #0f172a;
-    max-height: 65vh; /* Screen ki height ka 65% lega */
-    overflow-y: auto; /* Agar image badi hogi toh scroll aa jayega */
+    max-height: 65vh; 
+    overflow-y: auto; 
     overflow-x: hidden;
 }
 
 .cert-modal__img {
     width: 100%;
-    max-width: 800px; /* Max width */
-    height: auto; /* Height auto, taaki image squish na ho */
+    max-width: 800px; 
+    height: auto; 
     border-radius: 8px;
     box-shadow: 0 4px 6px rgba(0,0,0,0.3);
     background: #fff;
-    transition: transform 0.3s ease; /* Zoom ke liye smooth transition */
+    transition: transform 0.3s ease; 
 }
 
-/* Footer */
+
 .cert-modal__footer {
     padding: 1rem 1.5rem;
     display: flex;
@@ -1885,7 +1825,7 @@ CERTIFICATE MODAL CSS
     background: #1f2937;
 }
 
-/* Buttons */
+
 .cert-btn {
     padding: 0.5rem 1rem;
     border-radius: 6px;
@@ -1925,7 +1865,7 @@ CERTIFICATE MODAL CSS
 }
 
 .cert-btn--download {
-    background: #3b82f6; /* Blue button */
+    background: #3b82f6; 
     color: #fff;
     font-weight: 500;
 }
@@ -1944,7 +1884,7 @@ CERTIFICATE MODAL CSS
     background: #374151;
 }
 
-/* Mobile Responsive */
+
 @media (max-width: 768px) {
     .cert-modal__header {
         flex-direction: column;
@@ -1958,7 +1898,7 @@ CERTIFICATE MODAL CSS
         padding: 1rem;
     }
 }
-/* Section dividers + nav spacing */
+
 .education { border-top: 1px solid var(--color-border); }
 .contact   { border-top: 1px solid var(--color-border); }
 .nav__list { gap: 1.75rem; }
@@ -1966,15 +1906,13 @@ CERTIFICATE MODAL CSS
 @media (max-width: 767px) {
     .nav__list { gap: 0; }
 }
-/* ============================================================
-CERTIFICATIONS SECTION (Golden + Dark Theme)
-============================================================ */
+
 .certifications {
     background: var(--color-bg);
     border-top: 1px solid var(--color-border);
 }
 
-/* Tabs */
+
 .cert-tabs {
     display: flex;
     flex-wrap: wrap;
@@ -2001,25 +1939,25 @@ CERTIFICATIONS SECTION (Golden + Dark Theme)
 
 .cert-tab.active {
     background: var(--gradient-accent);
-    color: #1f160a; /* Dark text on golden */
+    color: #1f160a; 
     border-color: transparent;
 }
 
-/* Grid */
+
 .cert-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 1.5rem;
 }
 
-/* Card */
+
 .cert-card {
     display: flex;
     flex-direction: column;
     gap: 0.6rem;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-left: 3px solid var(--color-accent); /* Golden left border */
+    border-left: 3px solid var(--color-accent); 
     border-radius: var(--radius-md);
     padding: 1.25rem 1.5rem;
     transition: var(--transition);
@@ -2061,7 +1999,7 @@ CERTIFICATIONS SECTION (Golden + Dark Theme)
     border: 1px solid rgba(202, 163, 78, 0.3);
 }
 
-/* Golden Outline Button for Certificate */
+
 .cert-card .btn--cert {
     margin-top: auto;
     width: 100%;
@@ -2077,12 +2015,12 @@ CERTIFICATIONS SECTION (Golden + Dark Theme)
 
 .cert-card .btn--cert:hover {
     background: var(--gradient-accent);
-    color: #1f160a; /* Dark text on hover */
+    color: #1f160a; 
     box-shadow: var(--shadow-glow);
     transform: translateY(-2px);
 }
 
-/* ===== NAV RESPONSIVE ===== */
+
 @media (min-width: 1150px) {
     .nav__list { gap: 1.5rem; }
 }
@@ -2104,10 +2042,10 @@ CERTIFICATIONS SECTION (Golden + Dark Theme)
     .theme-toggle { margin-left: auto; margin-right: 1rem; }
 }
 
-/* ===== HERO CODE BLOCK ANIMATIONS ===== */
+
 .code-block__body { min-height: 17rem; }
 
-/* Blinking cursor */
+
 .type-cursor {
     display: inline-block;
     width: 0.55ch;
@@ -2119,7 +2057,7 @@ CERTIFICATIONS SECTION (Golden + Dark Theme)
 }
 @keyframes blinkCursor { 50% { opacity: 0; } }
 
-/* Rotating gold border */
+
 @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 
 .home__code-block { position: relative; }
@@ -2129,17 +2067,25 @@ CERTIFICATIONS SECTION (Golden + Dark Theme)
     inset: 0;
     padding: 2px;
     border-radius: inherit;
-    background: conic-gradient(from var(--angle), transparent 0 55%, var(--color-accent) 80%, transparent 100%);
+    
+    background: linear-gradient(45deg, transparent 0%, var(--color-accent) 50%, transparent 100%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     mask-composite: exclude;
     pointer-events: none;
-    animation: spinBorder 4s linear infinite;
+}
+
+
+@supports (background: conic-gradient(from 0deg, red, blue)) {
+    .home__code-block::before {
+        background: conic-gradient(from var(--angle), transparent 0 55%, var(--color-accent) 80%, transparent 100%);
+        animation: spinBorder 4s linear infinite;
+    }
 }
 @keyframes spinBorder { to { --angle: 360deg; } }
 
-/* Window dots pulse */
+
 .code-block__dot { animation: dotPulse 2.4s ease-in-out infinite; }
 .dot--yellow { animation-delay: 0.3s; }
 .dot--green  { animation-delay: 0.6s; }
@@ -2152,37 +2098,30 @@ CERTIFICATIONS SECTION (Golden + Dark Theme)
     .code-block__body { min-height: 14rem; }
 }
 
-/* Jinko animation pasand nahi (accessibility setting) */
+
 @media (prefers-reduced-motion: reduce) {
     .home__code-block::before,
     .code-block__dot,
     .type-cursor { animation: none; }
 }
 
-
-/* ============================================================
-BACKGROUND SCENE (Lights + Moon + Birds)
-============================================================ */
 :root {
     --sp: 0;
-    --scene-o: 0.6; /* Lights ki opacity */
+    --scene-o: 0.6;
 }
 [data-theme="dark"] {
     --scene-o: 1;
 }
 
-/* ============================================================
-FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
-============================================================ */
 :root {
     --sp: 0;
-    --scene-o: 0.6; /* Lights ki opacity */
+    --scene-o: 0.6;
 }
 [data-theme="dark"] {
     --scene-o: 1;
 }
 
-/* 1. Lights & Moon Layer (Peeche - z-index: -2) */
+
 .bg-scene {
     position: fixed;
     inset: 0;
@@ -2190,7 +2129,7 @@ FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
     overflow: hidden;
     pointer-events: none;
     opacity: var(--scene-o);
-    display: block !important; /* Zaroori hai */
+    display: block !important; 
 }
 
 .bg-layer {
@@ -2199,7 +2138,7 @@ FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
     transition: transform 0.25s ease-out;
 }
 
-/* Golden moon */
+
 .bg-moon {
     width: min(34vw, 420px);
     aspect-ratio: 1;
@@ -2213,7 +2152,7 @@ FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
     animation: glowBreath 8s ease-in-out infinite;
 }
 
-/* Ceiling lights */
+
 .bg-light {
     top: -25vh;
     width: 36vw;
@@ -2225,7 +2164,7 @@ FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
 .bg-light--2 { left: 32vw; animation-delay: -2s; transform: translate3d(calc(var(--sp) * -6vw),  calc(var(--sp) * -22vh), 0); }
 .bg-light--3 { left: 60vw; animation-delay: -4s; transform: translate3d(calc(var(--sp) * -12vw), calc(var(--sp) * -32vh), 0); }
 
-/* Soft colour wash */
+
 .bg-aurora {
     inset: -25%;
     background:
@@ -2239,28 +2178,28 @@ FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
     50%      { filter: brightness(1.22); }
 }
 
-/* 2. CSS Birds Layer (Upar - z-index: -1) */
+
 #css-birds-bg {
     position: fixed;
     inset: 0;
-    z-index: -1; /* Lights se upar */
+    z-index: -1; 
     pointer-events: none;
     overflow: hidden;
     perspective: 900px;
     transform-style: preserve-3d;
 }
 
-/* 3. Sections ke background ko transparent karein */
+
 .home, .about, .skills, .projects, .experience, .education, .certifications, .contact, .footer {
     background-color: transparent !important;
     background-image: none !important;
     position: relative;
-    z-index: 1; /* Content sabse upar */
+    z-index: 1; 
 }
 
-/* 4. Canvas ko hide karein */
+
 #bg-particles { display: none; }
-/* Soft colour wash */
+
 .bg-aurora {
     inset: -25%;
     background:
@@ -2274,16 +2213,16 @@ FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
     50%      { filter: brightness(1.22); }
 }
 
-/* 2. Birds Layer (Upar) */
+
 #bird-bg {
     position: fixed;
     inset: 0;
-    z-index: -1; /* Lights se upar, content se peeche */
+    z-index: -1; 
     pointer-events: none;
-    opacity: 0.8; /* Birds ki opacity */
+    opacity: 0.8; 
 }
 
-/* Sections ko transparent karo taaki background dikhe */
+
 .skills, .experience, .certifications, .home, .about, .projects, .contact, .footer {
     background-color: transparent !important;
     background-image: none !important;
@@ -2294,13 +2233,13 @@ FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
     50%      { filter: brightness(1.22); }
 }
 
-/* Sections ko transparent karo, taaki background dikhe */
+
 .home, .about, .projects, .contact, .education { background: transparent; }
 .skills, .experience, .certifications {
     background: color-mix(in srgb, var(--color-surface) 62%, transparent);
-    backdrop-filter: none; /* Blur effect hata diya */
+    backdrop-filter: none; 
 }
-.home__particles { display: none; } /* purane CSS dots ki jagah canvas */
+.home__particles { display: none; } 
 
 @media (max-width: 767px) {
     .bg-moon { width: 56vw; right: -12vw; }
@@ -2309,16 +2248,12 @@ FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
     .bg-light--3 { left: 40vw; }
 }
 
-/* Jinke device me "reduce motion" on hai */
+
 @media (prefers-reduced-motion: reduce) {
     .bg-layer { animation: none; transition: none; transform: none !important; }
 }
 
 
-
-/* ============================================================
-SKILLS HUB ANIMATION
-============================================================ */
 @property --hub-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 
 .skill-hub {
@@ -2342,7 +2277,7 @@ SKILLS HUB ANIMATION
 .hub-outputs { grid-template-columns: repeat(4, 1fr); }
 .hub-inputs  { grid-template-columns: repeat(6, 1fr); }
 
-/* Tiles */
+
 .hub-tile, .hub-out {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 0.35rem; text-align: center;
@@ -2368,7 +2303,7 @@ SKILLS HUB ANIMATION
     box-shadow: 0 0 22px rgba(202, 163, 78, 0.3);
 }
 
-/* Hub core */
+
 .hub-core {
     position: relative; z-index: 1;
     width: 120px; aspect-ratio: 1; border-radius: 50%;
@@ -2390,7 +2325,7 @@ SKILLS HUB ANIMATION
     animation: hubSpin 3s linear infinite;
 }
 
-/* Cables (JS draw karta hai) */
+
 .hub-cable {
     fill: none;
     stroke: color-mix(in srgb, var(--color-muted) 45%, transparent);
@@ -2408,7 +2343,7 @@ SKILLS HUB ANIMATION
     transition: opacity 0.6s ease 2s;
 }
 
-/* Entrance: scroll karte hi .is-visible lagta hai */
+
 .skill-hub.is-visible .hub-cable { stroke-dashoffset: 0; }
 .skill-hub.is-visible .hub-flow  { opacity: 1; }
 .skill-hub.is-visible .hub-core {
@@ -2436,7 +2371,7 @@ SKILLS HUB ANIMATION
     50%      { box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35), 0 0 36px 8px rgba(202, 163, 78, 0.35); }
 }
 
-/* Tablet / mobile */
+
 @media (max-width: 900px) {
     .hub-inputs  { grid-template-columns: repeat(4, 1fr); max-width: 520px; }
     .hub-outputs { grid-template-columns: repeat(2, 1fr); max-width: 360px; }
@@ -2449,7 +2384,7 @@ SKILLS HUB ANIMATION
     .hub-flow  { stroke-width: 2.2; }
 }
 
-/* Jinke device me "reduce motion" on hai */
+
 @media (prefers-reduced-motion: reduce) {
     .hub-tile, .hub-out, .hub-core { opacity: 1; animation: none !important; }
     .hub-cable { stroke-dashoffset: 0; transition: none; }
@@ -2468,28 +2403,22 @@ SKILLS HUB ANIMATION
     opacity: 0.9;
 }
 
-/* Purana moon/lights background band, taaki dono na takraayein */
+
 .bg-scene { display: none; }
 
-/* Blur hatao, taaki sections ke peeche birds saaf dikhein */
+
 .skills, .experience, .certifications { backdrop-filter: none; }
 
 
-
-
-
-/* ============================================================
-FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
-============================================================ */
 :root {
     --sp: 0;
-    --scene-o: 0.6; /* Lights ki opacity */
+    --scene-o: 0.6;
 }
 [data-theme="dark"] {
     --scene-o: 1;
 }
 
-/* 1. Lights & Moon Layer (Peeche - z-index: -2) */
+
 .bg-scene {
     position: fixed;
     inset: 0;
@@ -2497,7 +2426,7 @@ FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
     overflow: hidden;
     pointer-events: none;
     opacity: var(--scene-o);
-    display: block !important; /* Zaroori hai */
+    display: block !important; 
 }
 
 .bg-layer {
@@ -2506,7 +2435,7 @@ FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
     transition: transform 0.25s ease-out;
 }
 
-/* Golden moon */
+
 .bg-moon {
     width: min(34vw, 420px);
     aspect-ratio: 1;
@@ -2520,7 +2449,7 @@ FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
     animation: glowBreath 8s ease-in-out infinite;
 }
 
-/* Ceiling lights */
+
 .bg-light {
     top: -25vh;
     width: 36vw;
@@ -2532,7 +2461,7 @@ FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
 .bg-light--2 { left: 32vw; animation-delay: -2s; transform: translate3d(calc(var(--sp) * -6vw),  calc(var(--sp) * -22vh), 0); }
 .bg-light--3 { left: 60vw; animation-delay: -4s; transform: translate3d(calc(var(--sp) * -12vw), calc(var(--sp) * -32vh), 0); }
 
-/* Soft colour wash */
+
 .bg-aurora {
     inset: -25%;
     background:
@@ -2546,32 +2475,29 @@ FINAL BACKGROUND SCENE (Lights + Moon + CSS Birds)
     50%      { filter: brightness(1.22); }
 }
 
-/* 2. CSS Birds Layer (Upar - z-index: -1) */
+
 #css-birds-bg {
     position: fixed;
     inset: 0;
-    z-index: -1; /* Lights se upar */
+    z-index: -1; 
     pointer-events: none;
     overflow: hidden;
     perspective: 900px;
     transform-style: preserve-3d;
 }
 
-/* 3. Sections ke background ko transparent karein */
+
 .home, .about, .skills, .projects, .experience, .education, .certifications, .contact, .footer {
     background-color: transparent !important;
     background-image: none !important;
     position: relative;
-    z-index: 1; /* Content sabse upar */
+    z-index: 1; 
 }
 
-/* 4. Canvas ko hide karein */
+
 #bg-particles { display: none; }
 
 
-/* ============================================================
-PREMIUM CSS ORIGAMI BIRDS DESIGN (Animation)
-============================================================ */
 .bird-track {
     position: absolute;
     top: 0;
@@ -2589,7 +2515,7 @@ PREMIUM CSS ORIGAMI BIRDS DESIGN (Animation)
     transform: translate3d(var(--ox), var(--oy), var(--oz)) scale(var(--scale));
 }
 
-/* Origami Wings */
+
 .bird-wing {
     position: absolute;
     top: 50%;
@@ -2610,7 +2536,7 @@ PREMIUM CSS ORIGAMI BIRDS DESIGN (Animation)
     animation: flapR var(--flap) cubic-bezier(0.45, 0.05, 0.55, 0.95) var(--fdelay) infinite;
 }
 
-/* Keyframes for Flapping */
+
 @keyframes flapL {
     0%, 100% { transform: rotateX(58deg) rotateY(-18deg) rotateZ(-26deg); }
     45%      { transform: rotateX(-64deg) rotateY(16deg) rotateZ(22deg); }
@@ -2620,7 +2546,7 @@ PREMIUM CSS ORIGAMI BIRDS DESIGN (Animation)
     45%      { transform: scaleY(-1) rotateX(-64deg) rotateY(16deg) rotateZ(22deg); }
 }
 
-/* Keyframes for Flight Path (Vortex) */
+
 @keyframes fly {
     0%   { transform: translate3d(-12vw, 24vh, -90px) rotateZ(14deg) rotateY(18deg); opacity: 0; }
     12%  { opacity: var(--op); }
@@ -2630,7 +2556,7 @@ PREMIUM CSS ORIGAMI BIRDS DESIGN (Animation)
     100% { transform: translate3d(112vw, 18vh, -110px) rotateZ(340deg) rotateY(12deg); opacity: 0; }
 }
 
-/* Light Mode Text Fix */
+
 :root:not([data-theme="dark"]) .home__name {
     color: #211908 !important;
     text-shadow: none;
@@ -2642,9 +2568,6 @@ PREMIUM CSS ORIGAMI BIRDS DESIGN (Animation)
 }
 
 
-/* ============================================================
-3D PREMIUM EXPERIENCE CARDS (Fixed)
-============================================================ */
 .exp-grid {
     perspective: 1200px;
 }
@@ -2695,12 +2618,12 @@ PREMIUM CSS ORIGAMI BIRDS DESIGN (Animation)
 
 
 
-/* 1. Footer light mode fix (transparent override hataya) */
+
 .footer {
     background-color: #1f160a !important;
 }
 
-/* 2. Education Section CSS (missing tha) */
+
 .edu-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
@@ -2742,18 +2665,16 @@ PREMIUM CSS ORIGAMI BIRDS DESIGN (Animation)
 .edu-institute { font-size: var(--fs-sm); color: var(--color-text); font-weight: 500; }
 .edu-desc { font-size: var(--fs-sm); color: var(--color-muted); }
 
-/* 3. Experience category gap + mobile overflow fix */
+
 .exp-category { margin-bottom: 3rem; }
 .exp-category:last-child { margin-bottom: 0; }
 .exp-grid { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }
 
-/* 4. Certificate zoom par top cut na ho */
+
 .cert-modal__img { transform-origin: top center; }
 
 
-/* ============================================================
-PROJECTS SECTION — 3D REVEAL & HOVER ANIMATION
-============================================================ */
+
 .projects__swiper .swiper-slide {
     perspective: 1200px;
 }
@@ -2781,7 +2702,7 @@ PROJECTS SECTION — 3D REVEAL & HOVER ANIMATION
     border-color: var(--color-accent);
 }
 
-/* Image par golden shine sweep effect */
+
 .project__img-wrap::after {
     content: '';
     position: absolute;
@@ -2796,7 +2717,7 @@ PROJECTS SECTION — 3D REVEAL & HOVER ANIMATION
     transform: translateX(120%);
 }
 
-/* Tag aur title hover effect */
+
 .project__tag {
     transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
@@ -2822,11 +2743,6 @@ PROJECTS SECTION — 3D REVEAL & HOVER ANIMATION
     }
 }
 
-
-
-/* ============================================================
-CERTIFICATIONS — PREMIUM SPOTLIGHT & CASCADE ANIMATION
-============================================================ */
 .cert-card {
     position: relative;
     overflow: hidden;
@@ -2841,14 +2757,14 @@ CERTIFICATIONS — PREMIUM SPOTLIGHT & CASCADE ANIMATION
     will-change: transform, opacity;
 }
 
-/* Scroll ya Tab switch par reveal */
+
 .cert-card.is-visible {
     opacity: 1;
     transform: translateY(0) scale(1);
     filter: blur(0);
 }
 
-/* Mouse follow golden spotlight */
+
 .cert-card::before {
     content: '';
     position: absolute;
@@ -2864,7 +2780,7 @@ CERTIFICATIONS — PREMIUM SPOTLIGHT & CASCADE ANIMATION
     z-index: 0;
 }
 
-/* Diagonal golden sheen sweep */
+
 .cert-card::after {
     content: '';
     position: absolute;
@@ -2884,7 +2800,7 @@ CERTIFICATIONS — PREMIUM SPOTLIGHT & CASCADE ANIMATION
     z-index: 0;
 }
 
-/* Card content ko glow layers ke upar rakhein */
+
 .cert-card > * {
     position: relative;
     z-index: 1;
@@ -2936,11 +2852,6 @@ CERTIFICATIONS — PREMIUM SPOTLIGHT & CASCADE ANIMATION
 }
 
 
-
-
-/* ============================================================
-CINEMATIC 4K DSLR SEASON BACKGROUND (Crossfade + Parallax)
-============================================================ */
 :root {
     --sp: 0;
     --summer-o: 1;
@@ -2964,7 +2875,7 @@ CINEMATIC 4K DSLR SEASON BACKGROUND (Crossfade + Parallax)
     background: var(--color-bg);
 }
 
-/* 3 Real DSLR Photo Layers with Slow Zoom & Parallax */
+
 .season-photo {
     position: absolute;
     inset: -6%;
@@ -3000,7 +2911,7 @@ CINEMATIC 4K DSLR SEASON BACKGROUND (Crossfade + Parallax)
     filter: saturate(0.95) contrast(1.08);
 }
 
-/* Light & Dark Mode Readability Vignette */
+
 .season-vignette {
     position: absolute;
     inset: 0;
@@ -3030,12 +2941,6 @@ CINEMATIC 4K DSLR SEASON BACKGROUND (Crossfade + Parallax)
 }
 
 
-
-
-
-/* ============================================================
-BRIGHT (LIGHT) MODE — HIGH CONTRAST & READABILITY FIX
-============================================================ */
 :root:not([data-theme="dark"]) {
     --color-text:  #1f170d;
     --color-muted: #382c1e;
@@ -3043,7 +2948,7 @@ BRIGHT (LIGHT) MODE — HIGH CONTRAST & READABILITY FIX
     --color-border: rgba(150, 104, 22, 0.38);
 }
 
-/* Navbar ko halka frosted glass do taaki links hamesha sharp dikhein */
+
 :root:not([data-theme="dark"]) .header {
     background: rgba(252, 250, 245, 0.68);
     backdrop-filter: blur(10px);
@@ -3064,7 +2969,7 @@ BRIGHT (LIGHT) MODE — HIGH CONTRAST & READABILITY FIX
     background: #8a5600;
 }
 
-/* Hero text + deep readable golden accent */
+
 :root:not([data-theme="dark"]) .home__name {
     color: #140d05 !important;
     text-shadow: 0 2px 18px rgba(255, 252, 245, 0.9);
@@ -3079,7 +2984,7 @@ BRIGHT (LIGHT) MODE — HIGH CONTRAST & READABILITY FIX
     text-shadow: 0 1px 12px rgba(255, 252, 245, 0.92);
 }
 
-/* Deep bronze-gold accent taaki bright background par 100% clearly padha jaye */
+
 :root:not([data-theme="dark"]) .accent,
 :root:not([data-theme="dark"]) .section__title span,
 :root:not([data-theme="dark"]) .exp-col-title,
@@ -3104,7 +3009,7 @@ BRIGHT (LIGHT) MODE — HIGH CONTRAST & READABILITY FIX
     font-weight: 600;
 }
 
-/* Download CV & Outline buttons ko crisp frosted backdrop do */
+
 :root:not([data-theme="dark"]) .btn--outline,
 :root:not([data-theme="dark"]) .btn--cert {
     background: rgba(255, 252, 245, 0.82);
@@ -3120,7 +3025,7 @@ BRIGHT (LIGHT) MODE — HIGH CONTRAST & READABILITY FIX
     border-color: transparent;
 }
 
-/* Social icons & Cards ko subtle frosted surface do taaki content pop kare */
+
 :root:not([data-theme="dark"]) .home__social-link {
     background: rgba(255, 252, 245, 0.88);
     color: #2b2013;
@@ -3139,17 +3044,13 @@ BRIGHT (LIGHT) MODE — HIGH CONTRAST & READABILITY FIX
     backdrop-filter: blur(8px);
 }
 
-/* Bright mode background veil thoda balanced */
+
 :root:not([data-theme="dark"]) .season-vignette {
     background:
         radial-gradient(ellipse at 30% 55%, rgba(255, 252, 245, 0.72) 0%, rgba(252, 249, 242, 0.56) 55%, rgba(252, 249, 242, 0.76) 100%);
 }
 
 
-
-/* ============================================================
-SOCIAL ICONS — GOLDEN FILL HOVER (Dark + Bright Mode)
-============================================================ */
 .home__social-link:hover,
 :root:not([data-theme="dark"]) .home__social-link:hover,
 .footer__social:hover {
@@ -3161,14 +3062,6 @@ SOCIAL ICONS — GOLDEN FILL HOVER (Dark + Bright Mode)
 }
 
 
-
-
-
-
-
-/* ============================================================
-ACTIVITY SECTION — GITHUB CONTRIBUTIONS (Exact Layout)
-============================================================ */
 @media (min-width: 1150px) {
     .nav__list { gap: 1.2rem; }
 }
@@ -3212,7 +3105,7 @@ ACTIVITY SECTION — GITHUB CONTRIBUTIONS (Exact Layout)
     max-width: 620px;
 }
 
-/* 1. Profile Summary Banner */
+
 .gh-profile-card {
     display: flex;
     align-items: center;
@@ -3347,7 +3240,7 @@ ACTIVITY SECTION — GITHUB CONTRIBUTIONS (Exact Layout)
     transform: translateY(-2px);
 }
 
-/* 3 Stat Boxes inside Profile Card */
+
 .gh-profile__stats {
     display: grid;
     grid-template-columns: repeat(3, minmax(112px, 1fr));
@@ -3384,7 +3277,7 @@ ACTIVITY SECTION — GITHUB CONTRIBUTIONS (Exact Layout)
     color: var(--color-muted);
 }
 
-/* 2. Two-Column Layout */
+
 .gh-layout {
     display: grid;
     grid-template-columns: 1.25fr 0.95fr;
@@ -3414,7 +3307,7 @@ ACTIVITY SECTION — GITHUB CONTRIBUTIONS (Exact Layout)
     color: var(--color-accent);
 }
 
-/* Filter Pills */
+
 .gh-filters {
     display: flex;
     flex-wrap: wrap;
@@ -3444,7 +3337,7 @@ ACTIVITY SECTION — GITHUB CONTRIBUTIONS (Exact Layout)
     font-weight: var(--fw-semi);
 }
 
-/* Left: Event Cards */
+
 .gh-events-list {
     display: flex;
     flex-direction: column;
@@ -3573,7 +3466,7 @@ ACTIVITY SECTION — GITHUB CONTRIBUTIONS (Exact Layout)
     margin-left: 0 !important;
 }
 
-/* Right: Active Repository Cards */
+
 .gh-repos-list {
     display: flex;
     flex-direction: column;
@@ -3603,6 +3496,7 @@ ACTIVITY SECTION — GITHUB CONTRIBUTIONS (Exact Layout)
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
+    flex-wrap: wrap;
 }
 
 .gh-repo__name {
@@ -3660,7 +3554,7 @@ ACTIVITY SECTION — GITHUB CONTRIBUTIONS (Exact Layout)
     display: inline-block;
 }
 
-/* Contribution Habit Card */
+
 .gh-habit-card {
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -3758,7 +3652,7 @@ ACTIVITY SECTION — GITHUB CONTRIBUTIONS (Exact Layout)
     border-radius: var(--radius-md);
 }
 
-/* Bright (Light) Mode Frosted Surface + High Contrast */
+
 :root:not([data-theme="dark"]) .gh-profile-card,
 :root:not([data-theme="dark"]) .gh-event-card,
 :root:not([data-theme="dark"]) .gh-repo-card,
@@ -3790,7 +3684,7 @@ ACTIVITY SECTION — GITHUB CONTRIBUTIONS (Exact Layout)
     border-color: rgba(31, 23, 13, 0.10);
 }
 
-/* Responsive */
+
 @media (max-width: 960px) {
     .gh-layout {
         grid-template-columns: 1fr;
@@ -3815,24 +3709,17 @@ ACTIVITY SECTION — GITHUB CONTRIBUTIONS (Exact Layout)
 }
 
 
-
-
-
-/* ============================================================
-BRIGHT MODE — CRYSTAL CLEAR 4K BACKGROUND FIX
-============================================================ */
-/* 1. Heavy milky white overlay hatao — photo ko clean & sharp dikhao */
 :root:not([data-theme="dark"]) .season-vignette {
     background:
         linear-gradient(180deg, rgba(255, 252, 245, 0.22) 0%, rgba(255, 252, 245, 0.10) 50%, rgba(255, 252, 245, 0.26) 100%);
 }
 
-/* 2. Bright mode me DSLR photo ka contrast & colors crisp karo */
+
 :root:not([data-theme="dark"]) .season-photo {
     filter: saturate(1.14) contrast(1.06) brightness(1.03);
 }
 
-/* 3. Hero text ko halka transparent glass backdrop do taaki bina photo bigade text clear dikhe */
+
 :root:not([data-theme="dark"]) .home__data {
     background: rgba(255, 253, 248, 0.52);
     backdrop-filter: blur(10px);
@@ -3843,7 +3730,7 @@ BRIGHT MODE — CRYSTAL CLEAR 4K BACKGROUND FIX
     box-shadow: 0 12px 32px rgba(33, 25, 8, 0.12);
 }
 
-/* 4. About text & section titles clear rakhne ke liye */
+
 :root:not([data-theme="dark"]) .about__data {
     background: rgba(255, 253, 248, 0.68);
     backdrop-filter: blur(10px);
@@ -3859,16 +3746,6 @@ BRIGHT MODE — CRYSTAL CLEAR 4K BACKGROUND FIX
 }
 
 
-
-
-
-
-
-
-
-/* ============================================================
-CINEMATIC PORTFOLIO PRELOADER (Dark + Bright Mode)
-============================================================ */
 body.is-loading {
     overflow: hidden;
 }
@@ -3908,7 +3785,7 @@ body.is-loading {
     to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Spinning Golden Ring + SK Monogram */
+
 .preloader__ring {
     position: relative;
     width: 82px;
@@ -3949,7 +3826,7 @@ body.is-loading {
     color: #875300;
 }
 
-/* Text Styling */
+
 .preloader__kicker {
     font-family: var(--font-code, monospace);
     font-size: 0.72rem;
@@ -3998,7 +3875,7 @@ body.is-loading {
     color: #4f3e2a;
 }
 
-/* Progress Bar + Counter */
+
 .preloader__bar-wrap {
     display: flex;
     align-items: center;
@@ -4047,13 +3924,6 @@ body.is-loading {
 }
 
 
-
-
-
-
-/* ============================================================
-DYNAMIC ISLAND — LIVE METRICS, CLAP & QUICK PING ADD-ONS
-============================================================ */
 .ai-pill__metrics {
     display: inline-flex;
     align-items: center;
@@ -4100,7 +3970,7 @@ DYNAMIC ISLAND — LIVE METRICS, CLAP & QUICK PING ADD-ONS
     color: #1c1306;
 }
 
-/* Mode Tabs (Ask AI / Quick Ping) */
+
 .ai-island__tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -4141,7 +4011,7 @@ DYNAMIC ISLAND — LIVE METRICS, CLAP & QUICK PING ADD-ONS
     display: block;
 }
 
-/* Quick Ping Form */
+
 .ai-ping-form {
     display: flex;
     flex-direction: column;
@@ -4193,7 +4063,7 @@ DYNAMIC ISLAND — LIVE METRICS, CLAP & QUICK PING ADD-ONS
 .ai-ping-status.is-err { color: #f87171; }
 .ai-ping-status.is-ok  { color: #4ade80; }
 
-/* Bright Mode Overrides */
+
 :root:not([data-theme="dark"]) .ai-metric,
 :root:not([data-theme="dark"]) .ai-tab,
 :root:not([data-theme="dark"]) .ai-ping-input {
@@ -4225,12 +4095,6 @@ DYNAMIC ISLAND — LIVE METRICS, CLAP & QUICK PING ADD-ONS
 }
 
 
-
-
-/* ============================================================
-DYNAMIC ISLAND — COMPLETE FLOATING GLASS CSS (Dark + Bright)
-============================================================ */
-/* Footer page ka true bottom rahe aur floating pill copyright ko na dhake */
 .footer {
     padding-bottom: 5.25rem;
 }
@@ -4246,7 +4110,7 @@ DYNAMIC ISLAND — COMPLETE FLOATING GLASS CSS (Dark + Bright)
     max-width: calc(100vw - 1.5rem);
 }
 
-/* Compact Floating Pill */
+
 .ai-island__pill {
     pointer-events: auto;
     display: flex;
@@ -4389,7 +4253,7 @@ DYNAMIC ISLAND — COMPLETE FLOATING GLASS CSS (Dark + Bright)
     color: #1c1306;
 }
 
-/* Expanded Glass Panel (Default mein HIDDEN rehta hai, click par upar khulta hai) */
+
 .ai-island__panel {
     position: absolute;
     left: 50%;
@@ -4478,7 +4342,7 @@ DYNAMIC ISLAND — COMPLETE FLOATING GLASS CSS (Dark + Bright)
     transform: rotate(90deg);
 }
 
-/* Mode Tabs */
+
 .ai-island__tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -4519,7 +4383,7 @@ DYNAMIC ISLAND — COMPLETE FLOATING GLASS CSS (Dark + Bright)
     display: block;
 }
 
-/* AI Reply Box */
+
 .ai-island__reply {
     background: rgba(202, 163, 78, 0.08);
     border: 1px solid rgba(202, 163, 78, 0.2);
@@ -4568,7 +4432,7 @@ DYNAMIC ISLAND — COMPLETE FLOATING GLASS CSS (Dark + Bright)
     box-shadow: 0 4px 12px rgba(230, 191, 94, 0.45);
 }
 
-/* Smart Chips */
+
 .ai-island__chips {
     display: flex;
     flex-wrap: wrap;
@@ -4602,7 +4466,7 @@ DYNAMIC ISLAND — COMPLETE FLOATING GLASS CSS (Dark + Bright)
     transform: translateY(-1px);
 }
 
-/* Chat Input Bar */
+
 .ai-island__form {
     display: flex;
     align-items: center;
@@ -4653,7 +4517,7 @@ DYNAMIC ISLAND — COMPLETE FLOATING GLASS CSS (Dark + Bright)
     font-weight: 700;
 }
 
-/* Quick Ping Form */
+
 .ai-ping-form {
     display: flex;
     flex-direction: column;
@@ -4704,7 +4568,7 @@ DYNAMIC ISLAND — COMPLETE FLOATING GLASS CSS (Dark + Bright)
 .ai-ping-status.is-err { color: #f87171; }
 .ai-ping-status.is-ok  { color: #4ade80; }
 
-/* Bright (Light) Mode Styling */
+
 :root:not([data-theme="dark"]) .ai-island__pill,
 :root:not([data-theme="dark"]) .ai-island__panel {
     background: rgba(255, 253, 248, 0.88);
@@ -4753,10 +4617,6 @@ DYNAMIC ISLAND — COMPLETE FLOATING GLASS CSS (Dark + Bright)
     .ai-ping-row { grid-template-columns: 1fr; }
 }
 
-
-/* ============================================================
-AI CONCIERGE — VOICE SPEAKER, EN/HI TOGGLE, MIC & ORB PULSE
-============================================================ */
 .ai-island__head-actions {
     display: inline-flex;
     align-items: center;
@@ -4840,7 +4700,7 @@ AI CONCIERGE — VOICE SPEAKER, EN/HI TOGGLE, MIC & ORB PULSE
     50%      { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
 }
 
-/* Golden Orb Speaking Pulse */
+
 .ai-island__orb.is-speaking {
     animation: aiOrbSpeak 0.65s ease-in-out infinite alternate;
 }
@@ -4856,7 +4716,7 @@ AI CONCIERGE — VOICE SPEAKER, EN/HI TOGGLE, MIC & ORB PULSE
     }
 }
 
-/* Bright (Light) Mode Contrast */
+
 :root:not([data-theme="dark"]) .ai-voice-btn,
 :root:not([data-theme="dark"]) .ai-lang-btn,
 :root:not([data-theme="dark"]) .ai-mic-btn {
@@ -4871,14 +4731,6 @@ AI CONCIERGE — VOICE SPEAKER, EN/HI TOGGLE, MIC & ORB PULSE
     border-color: #ef4444;
 }
 
-
-
-
-
-
-/* ============================================================
-5-IN-1 PREMIUM SUITE (JD Match, Visitor Wall, Arch, Terminal, Tilt)
-============================================================ */
 .suite {
     background: transparent !important;
     border-top: 1px solid var(--color-border);
@@ -4959,7 +4811,7 @@ AI CONCIERGE — VOICE SPEAKER, EN/HI TOGGLE, MIC & ORB PULSE
     line-height: 1.5;
 }
 
-/* JD Match */
+
 .jd-textarea,
 .gb-input {
     width: 100%;
@@ -5060,7 +4912,7 @@ AI CONCIERGE — VOICE SPEAKER, EN/HI TOGGLE, MIC & ORB PULSE
     color: var(--color-muted);
 }
 
-/* Visitor Wall */
+
 .gb-form { display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 1rem; }
 .gb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
 .gb-row--submit { grid-template-columns: 1fr auto; }
@@ -5095,7 +4947,7 @@ AI CONCIERGE — VOICE SPEAKER, EN/HI TOGGLE, MIC & ORB PULSE
 .gb-item__msg  { font-size: 0.76rem; color: var(--color-muted); line-height: 1.45; }
 .gb-empty { font-family: var(--font-code, monospace); font-size: 0.74rem; color: var(--color-muted); text-align: center; padding: 1rem; }
 
-/* System Architecture Modal */
+
 .arch-modal {
     position: fixed;
     inset: 0;
@@ -5183,7 +5035,7 @@ AI CONCIERGE — VOICE SPEAKER, EN/HI TOGGLE, MIC & ORB PULSE
 
 .arch-details strong { color: #f3d27a; }
 
-/* Interactive Developer Terminal */
+
 .dev-term {
     position: fixed;
     inset: 0;
@@ -5258,14 +5110,14 @@ AI CONCIERGE — VOICE SPEAKER, EN/HI TOGGLE, MIC & ORB PULSE
     font-size: 0.8rem;
 }
 
-/* Luxury 3D Tilt & Magnetic Hover */
+
 .project__card,
 .suite__card {
     transform-style: preserve-3d;
     will-change: transform;
 }
 
-/* Bright Mode Support */
+
 :root:not([data-theme="dark"]) .suite__card,
 :root:not([data-theme="dark"]) .arch-modal__box {
     background: rgba(255, 253, 248, 0.92);
@@ -5295,13 +5147,6 @@ AI CONCIERGE — VOICE SPEAKER, EN/HI TOGGLE, MIC & ORB PULSE
     .arch-arrow { display: none; }
 }
 
-
-
-
-
-/* ============================================================
-CINEMATIC SPLIT-SHUTTER & ORBITAL PRELOADER (OVERRIDES OLD)
-============================================================ */
 body.is-loading {
     overflow: hidden;
 }
@@ -5321,7 +5166,7 @@ body.is-loading {
     transform: none !important;
 }
 
-/* Split Shutter Curtains */
+
 .preloader__curtain {
     position: absolute;
     left: 0;
@@ -5343,7 +5188,7 @@ body.is-loading {
     background: radial-gradient(circle at 50% 0%, #1c150b 0%, #090705 78%);
 }
 
-/* Subtle Tech Grid */
+
 .preloader__grid {
     position: absolute;
     inset: 0;
@@ -5357,7 +5202,7 @@ body.is-loading {
     transition: opacity 0.4s ease;
 }
 
-/* Center Golden Laser Seam (flashes before split) */
+
 .preloader__seam {
     position: absolute;
     left: 50%;
@@ -5372,7 +5217,7 @@ body.is-loading {
     transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
 }
 
-/* Huge Translucent Editorial Counter */
+
 .preloader__big-num {
     position: absolute;
     z-index: 2;
@@ -5387,7 +5232,7 @@ body.is-loading {
     transition: opacity 0.4s ease, transform 0.5s ease;
 }
 
-/* Main Foreground Content */
+
 .preloader__content {
     position: relative;
     z-index: 4;
@@ -5400,7 +5245,7 @@ body.is-loading {
     transition: opacity 0.38s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Dual Counter-Rotating Gyro Monogram */
+
 .preloader__gyro {
     position: relative;
     width: 96px;
@@ -5454,7 +5299,7 @@ body.is-loading {
     50%      { transform: scale(1.06); opacity: 1; }
 }
 
-/* Name & Kicker */
+
 .preloader__kicker {
     font-family: var(--font-code, monospace);
     font-size: 0.68rem;
@@ -5487,7 +5332,7 @@ body.is-loading {
     100% { background-position: -40% 0; }
 }
 
-/* Live Boot HUD + Progress Track */
+
 .preloader__hud {
     width: 100%;
 }
@@ -5549,7 +5394,7 @@ body.is-loading {
     transition: width 0.08s linear;
 }
 
-/* Exit Phase 1: Content fades & Laser Seam expands */
+
 .preloader.is-splitting .preloader__content,
 .preloader.is-splitting .preloader__grid {
     opacity: 0;
@@ -5566,7 +5411,7 @@ body.is-loading {
     opacity: 1;
 }
 
-/* Exit Phase 2: Top & Bottom Shutters slide open */
+
 .preloader.is-hidden {
     pointer-events: none;
 }
@@ -5589,15 +5434,6 @@ body.is-loading {
 :root:not([data-theme="dark"]) .preloader__percent  { color: #f3d27a; }
 
 
-
-
-
-
-
-
-/* ============================================================
-AUTO-PILOT 60s VOICE TOUR + TAILORED JD BRIEF PDF BUTTON
-============================================================ */
 .ai-pill__tour {
     display: inline-flex;
     align-items: center;
@@ -5625,7 +5461,7 @@ AUTO-PILOT 60s VOICE TOUR + TAILORED JD BRIEF PDF BUTTON
     color: #fff;
 }
 
-/* Floating Cinema Tour HUD (Slides up above Dynamic Island only when active) */
+
 .tour-hud {
     position: fixed;
     left: 50%;
@@ -5741,13 +5577,13 @@ AUTO-PILOT 60s VOICE TOUR + TAILORED JD BRIEF PDF BUTTON
     box-shadow: 0 0 10px rgba(243, 210, 122, 0.8);
 }
 
-/* Subtle Golden Spotlight on Active Tour Section */
+
 .tour-spotlight {
     box-shadow: inset 0 0 0 1px rgba(243, 210, 122, 0.38), 0 0 42px rgba(202, 163, 78, 0.16);
     transition: box-shadow 0.45s ease;
 }
 
-/* Tailored 1-Page Brief PDF Button inside JD Match */
+
 .jd-brief-wrap {
     margin-top: 0.9rem;
     display: flex;
@@ -5786,7 +5622,7 @@ AUTO-PILOT 60s VOICE TOUR + TAILORED JD BRIEF PDF BUTTON
     color: var(--color-muted);
 }
 
-/* Bright (Light) Mode Overrides */
+
 :root:not([data-theme="dark"]) .ai-pill__tour,
 :root:not([data-theme="dark"]) .tour-ctrl,
 :root:not([data-theme="dark"]) .jd-brief-btn {
@@ -5825,11 +5661,6 @@ AUTO-PILOT 60s VOICE TOUR + TAILORED JD BRIEF PDF BUTTON
 }
 
 
-/* ============================================================
-LUXURY MICRO-ANIMATIONS SUITE (GPU-Accelerated · Dark + Light)
-============================================================ */
-
-/* 1. Hairline Gold Scroll Progress Bar */
 .scroll-progress {
     position: fixed;
     top: 0;
@@ -5856,7 +5687,7 @@ LUXURY MICRO-ANIMATIONS SUITE (GPU-Accelerated · Dark + Light)
     box-shadow: 0 0 8px rgba(138, 86, 0, 0.45);
 }
 
-/* 2. About Portrait Breathing Gold Aura & Floating Dev Badge */
+
 .about__img {
     animation: aboutAuraBreath 5.5s ease-in-out infinite;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
@@ -5882,7 +5713,7 @@ LUXURY MICRO-ANIMATIONS SUITE (GPU-Accelerated · Dark + Light)
     50%      { transform: translateY(-6px); }
 }
 
-/* 3. Editorial Gold Underline Accent on Section Titles */
+
 .section__title {
     position: relative;
 }
@@ -5910,7 +5741,7 @@ section:hover .section__title::after {
     width: 82px;
 }
 
-/* 4. Unified Luxury Mouse-Follow Spotlight across Cards */
+
 .lux-spotlight {
     position: relative;
     overflow: hidden;
@@ -5940,7 +5771,7 @@ section:hover .section__title::after {
     z-index: 1;
 }
 
-/* 5. GitHub Habit Grid Diagonal Wave Pop-In */
+
 .gh-habit-cell.is-wave-init {
     opacity: 0;
     transform: scale(0.45);
@@ -5958,7 +5789,7 @@ section:hover .section__title::after {
 }
 
 
-/* 7. Micro Golden Sparkle Burst Particles */
+
 .lux-sparkle {
     position: fixed;
     width: 6px;
@@ -6000,12 +5831,6 @@ section:hover .section__title::after {
     }
 }
 
-
-/* ============================================================
-#24 LOADING SKELETON SCREENS + #4 EXPRESSIVE TYPOGRAPHY REVEAL
-============================================================ */
-
-/* --- #24: Obsidian-Gold Shimmer Skeletons --- */
 @keyframes luxShimmer {
     0%   { background-position: 200% 0; }
     100% { background-position: -200% 0; }
@@ -6072,7 +5897,7 @@ section:hover .section__title::after {
     border: 1px solid rgba(202, 163, 78, 0.14);
 }
 
-/* Bright (Light) Mode Skeleton Contrast */
+
 :root:not([data-theme="dark"]) .sk-card {
     background: rgba(255, 253, 248, 0.88);
     backdrop-filter: blur(8px);
@@ -6088,7 +5913,7 @@ section:hover .section__title::after {
     background-size: 240% 100%;
 }
 
-/* --- #4: Expressive Editorial Typography Reveal --- */
+
 .section__title.lux-typo {
     clip-path: inset(105% -18px -18px -18px);
     letter-spacing: 0.045em;
@@ -6124,17 +5949,6 @@ section:hover .section__title::after {
     }
 }
 
-
-
-
-
-
-
-
-
-/* ============================================================
-V2 HOLOGRAPHIC 3D NEURAL SKILLS CORE (Removable Block)
-============================================================ */
 .skills-controls-bar {
     display: flex;
     align-items: center;
@@ -6180,7 +5994,7 @@ V2 HOLOGRAPHIC 3D NEURAL SKILLS CORE (Removable Block)
     box-shadow: 0 4px 16px rgba(202, 163, 78, 0.38);
 }
 
-/* Category Focus Filter Pills */
+
 .skills-cat-bar {
     display: flex;
     align-items: center;
@@ -6222,7 +6036,7 @@ V2 HOLOGRAPHIC 3D NEURAL SKILLS CORE (Removable Block)
     display: none !important;
 }
 
-/* Holographic 3D Stage */
+
 .skills-globe-wrap {
     margin-top: 1.5rem;
     display: flex;
@@ -6256,7 +6070,7 @@ V2 HOLOGRAPHIC 3D NEURAL SKILLS CORE (Removable Block)
     cursor: grabbing;
 }
 
-/* Subtle Tech Grid inside Chamber */
+
 .skills-globe-stage::before {
     content: '';
     position: absolute;
@@ -6271,7 +6085,7 @@ V2 HOLOGRAPHIC 3D NEURAL SKILLS CORE (Removable Block)
     z-index: 0;
 }
 
-/* Aerospace Corner HUD Brackets */
+
 .globe-corner {
     position: absolute;
     width: 18px;
@@ -6296,7 +6110,7 @@ V2 HOLOGRAPHIC 3D NEURAL SKILLS CORE (Removable Block)
     pointer-events: none;
 }
 
-/* Crisp 3D Glass Nodes Layer */
+
 .skills-globe-nodes {
     position: absolute;
     inset: 0;
@@ -6354,7 +6168,7 @@ V2 HOLOGRAPHIC 3D NEURAL SKILLS CORE (Removable Block)
     pointer-events: none;
 }
 
-/* HUD Telemetry Labels */
+
 .skills-globe__hud-tl,
 .skills-globe__hud-tr,
 .skills-globe__hud-bl {
@@ -6400,7 +6214,7 @@ V2 HOLOGRAPHIC 3D NEURAL SKILLS CORE (Removable Block)
     color: rgba(240, 228, 204, 0.55);
 }
 
-/* Bottom Glass Inspector Card */
+
 .skills-globe__inspector {
     width: 100%;
     max-width: 960px;
@@ -6495,7 +6309,7 @@ V2 HOLOGRAPHIC 3D NEURAL SKILLS CORE (Removable Block)
     transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Bright (Light) Mode Luxury Contrast */
+
 :root:not([data-theme="dark"]) .skills-switch,
 :root:not([data-theme="dark"]) .skills-globe__inspector {
     background: rgba(255, 253, 248, 0.90);
@@ -6578,19 +6392,9 @@ V2 HOLOGRAPHIC 3D NEURAL SKILLS CORE (Removable Block)
     }
 }
 
-
-
-
-
-
-
-
-/* ============================================================
-CIRCUIT VIEW — INSTANT & SNAPPY TIMING FIX
-============================================================ */
 .skill-hub.is-visible .hub-core {
     animation: hubCoreIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards,
-               hubGlow 3s ease-in-out 0.35s infinite;
+    hubGlow 3s ease-in-out 0.35s infinite;
 }
 
 .skill-hub.is-visible .hub-tile {
@@ -6611,17 +6415,6 @@ CIRCUIT VIEW — INSTANT & SNAPPY TIMING FIX
     transition: opacity 0.35s ease 0.28s;
 }
 
-
-
-
-
-
-
-/* ============================================================
-RESPONSIVE DIMENSION UI FIX (Mobile · Fold · Tablet · Desktop)
-============================================================ */
-
-/* 1. Strict Horizontal Overflow Lock (Fixes off-screen Navbar & Zoom Bug) */
 html,
 body {
     width: 100%;
@@ -6635,13 +6428,13 @@ body {
     overflow-x: clip;
 }
 
-/* Main Culprit Fix: Swiper slides ko screen width se bahar mat jaane do */
+
 .projects__swiper {
     overflow: hidden !important;
     padding: 1.25rem 0.35rem 3.5rem !important;
 }
 
-/* Prevent CSS Grid children from pushing screen width */
+
 .grid > *,
 .gh-layout > *,
 .suite__grid > *,
@@ -6651,7 +6444,7 @@ body {
     min-width: 0;
 }
 
-/* 2. Code Block always left-aligned & fits narrow phones */
+
 .home__code-block {
     width: 100%;
     max-width: 100%;
@@ -6662,7 +6455,7 @@ body {
     text-align: left;
 }
 
-/* 3. Tablet & Mobile Layout Fixes (<= 1149px) */
+
 @media (max-width: 1149px) {
     .header {
         width: 100%;
@@ -6691,7 +6484,7 @@ body {
         margin-right: 0;
     }
 
-    /* Double top padding hatao taaki Hero screen par sahi fit ho */
+    
     .home {
         padding: 0 0 3.5rem;
     }
@@ -6708,7 +6501,7 @@ body {
     }
 }
 
-/* 4. Compact Mobile Fixes (<= 767px: iPhone SE, Pixel 9 Pro, iPhone 16 Pro Max) */
+
 @media (max-width: 767px) {
     .container {
         padding: 0 1rem;
@@ -6752,7 +6545,7 @@ body {
         min-height: 12.5rem;
     }
 
-    /* Stats & Cards clean fit */
+    
     .about__stats {
         gap: 0.55rem;
     }
@@ -6793,7 +6586,7 @@ body {
         letter-spacing: 0.04em;
     }
 
-    /* Floating Dynamic Island & Scroll-Up Button never collide */
+    
     .ai-island__pill {
         gap: 0.4rem;
         padding: 0.35rem 0.45rem 0.35rem 0.65rem;
@@ -6805,12 +6598,6 @@ body {
     }
 }
 
-
-
-
-/* ============================================================
-EXPERIENCE CARDS — GOLDEN-BROWN HOVER GLOW, SHEEN & TAP FIX
-============================================================ */
 .exp-card {
     position: relative;
     overflow: hidden;
@@ -6823,7 +6610,7 @@ EXPERIENCE CARDS — GOLDEN-BROWN HOVER GLOW, SHEEN & TAP FIX
         opacity 0.55s ease;
 }
 
-/* Mouse-follow Golden-Brown Spotlight */
+
 .exp-card::before {
     content: '';
     position: absolute;
@@ -6840,7 +6627,7 @@ EXPERIENCE CARDS — GOLDEN-BROWN HOVER GLOW, SHEEN & TAP FIX
     z-index: 0;
 }
 
-/* Diagonal Golden Sheen Sweep */
+
 .exp-card::after {
     content: '';
     position: absolute;
@@ -6886,7 +6673,7 @@ EXPERIENCE CARDS — GOLDEN-BROWN HOVER GLOW, SHEEN & TAP FIX
     color: var(--color-accent);
 }
 
-/* View Certificate Button — Smooth Golden Fill on Hover & Mobile Tap */
+
 .exp-card .btn--cert {
     transform: none !important;
     transition:
@@ -6906,7 +6693,7 @@ EXPERIENCE CARDS — GOLDEN-BROWN HOVER GLOW, SHEEN & TAP FIX
     transform: translateY(-2px) !important;
 }
 
-/* Bright (Light) Mode Golden-Warm Hover Tint */
+
 :root:not([data-theme="dark"]) .exp-card.is-visible:hover,
 :root:not([data-theme="dark"]) .exp-card.is-visible:active {
     background: linear-gradient(145deg, rgba(255, 246, 222, 0.96), rgba(246, 232, 198, 0.95));
@@ -6914,18 +6701,12 @@ EXPERIENCE CARDS — GOLDEN-BROWN HOVER GLOW, SHEEN & TAP FIX
 }
 
 
-
-/* ============================================================
-MOBILE & NARROW DIMENSION UI POLISH (360px – 1149px)
-============================================================ */
-
-/* Mobile menu drawer hamesha Dynamic Island ke upar khule */
 .header {
     z-index: 9200;
 }
 
 @media (max-width: 1149px) {
-    /* 1. Hero top overlap fix: "Hello, I'm" aur rounded card top hamesha dikhega */
+    
     .home {
         display: block;
         min-height: auto;
@@ -6939,7 +6720,7 @@ MOBILE & NARROW DIMENSION UI POLISH (360px – 1149px)
         gap: 1.5rem;
     }
 
-    /* Mobile drawer height & scroll lock */
+    
     .nav__list {
         height: 100dvh;
         overflow-y: auto;
@@ -6947,7 +6728,7 @@ MOBILE & NARROW DIMENSION UI POLISH (360px – 1149px)
 }
 
 @media (max-width: 767px) {
-    /* 2. Bright Mode card padding compact + fuzzy white text-shadow hatao */
+    
     :root:not([data-theme="dark"]) .home__data {
         padding: 1.25rem 1rem;
         background: rgba(255, 253, 248, 0.80);
@@ -7003,7 +6784,7 @@ MOBILE & NARROW DIMENSION UI POLISH (360px – 1149px)
 }
 
 @media (max-width: 560px) {
-    /* 3. View Projects + Download CV clean 50-50 equal side-by-side row */
+    
     .home__buttons {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -7020,7 +6801,7 @@ MOBILE & NARROW DIMENSION UI POLISH (360px – 1149px)
         white-space: nowrap;
     }
 
-    /* 4. Code block: clean indentation (no broken mid-line wrap) */
+    
     .code-block__header {
         padding: 0.6rem 0.85rem;
     }
@@ -7035,7 +6816,7 @@ MOBILE & NARROW DIMENSION UI POLISH (360px – 1149px)
         min-height: 11rem;
     }
 
-    /* 3D Skills Globe & Dynamic Island tight fit on 360px phones */
+    
     .skills-globe-stage {
         height: 360px;
     }
@@ -7062,14 +6843,6 @@ MOBILE & NARROW DIMENSION UI POLISH (360px – 1149px)
     }
 }
 
-
-
-
-
-
-/* ============================================================
-BRIGHT MODE — EXPERIENCE HEADINGS & SKILL TAGS CONTRAST FIX
-============================================================ */
 :root:not([data-theme="dark"]) .exp-col-title {
     display: inline-flex;
     align-items: center;
@@ -7098,18 +6871,9 @@ BRIGHT MODE — EXPERIENCE HEADINGS & SKILL TAGS CONTRAST FIX
 }
 
 
-
-
-
-
-/* ============================================================
-MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
-============================================================ */
-
-/* 1. System Architecture Modal — Live Data Pipeline & Node Pulse */
 .arch-modal.is-open .arch-node {
     animation: archNodeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) backwards,
-               archNodePulse 3.2s ease-in-out infinite;
+    archNodePulse 3.2s ease-in-out infinite;
     animation-delay: calc(var(--node-i, 0) * 110ms), calc(var(--node-i, 0) * 550ms + 450ms);
 }
 
@@ -7194,7 +6958,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     }
 }
 
-/* 2. Self-Drawing Golden SVG Checkmark (Contact · Quick Ping · Visitor Wall) */
+
 .lux-check {
     display: inline-flex;
     align-items: center;
@@ -7245,7 +7009,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     stroke: #15803d;
 }
 
-/* 3. Live Voice Equalizer Wave (AI Concierge & 60s Auto-Pilot Tour) */
+
 .lux-eq {
     display: inline-flex;
     align-items: flex-end;
@@ -7303,15 +7067,6 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     }
 }
 
-
-
-
-
-/* ============================================================
-21. VIDEO-STYLE MINIMAL PRELOADER + SWINGING LANYARD ID CARD
-============================================================ */
-
-/* --- A. Minimal Editorial Preloader (Top-Left % + Center Statement) --- */
 .preloader__curtain--top,
 .preloader__curtain--bottom {
     background: #070605 !important;
@@ -7324,7 +7079,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     display: none !important;
 }
 
-/* Top-Left Bold Percentage Counter (like 80% in video) */
+
 .preloader__big-num {
     top: clamp(1.35rem, 4vw, 2.5rem);
     left: clamp(1.35rem, 4.5vw, 3rem);
@@ -7349,7 +7104,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     margin-top: 0.18em;
 }
 
-/* Centered Crisp Tagline */
+
 .preloader__statement {
     position: relative;
     z-index: 6;
@@ -7383,7 +7138,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     color: rgba(230, 191, 94, 0.62);
 }
 
-/* Hairline Progress Line at Bottom */
+
 .preloader__bottom-line {
     position: absolute;
     left: 0;
@@ -7409,7 +7164,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     transform: translateY(-10px);
 }
 
-/* --- B. About Section: Swinging Hanging Lanyard ID Card --- */
+
 .about__img-wrap.is-lanyard {
     display: flex;
     justify-content: center;
@@ -7431,7 +7186,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     user-select: none;
 }
 
-/* Top Anchor Pin */
+
 .lanyard-pin {
     width: 14px;
     height: 14px;
@@ -7442,7 +7197,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     z-index: 3;
 }
 
-/* Pendulum Arm (Pivots from Top Pin) */
+
 .lanyard-pendulum {
     display: flex;
     flex-direction: column;
@@ -7467,7 +7222,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     50%      { transform: rotate(2.8deg); }
 }
 
-/* Braided Gold-Obsidian Strap */
+
 .lanyard-strap {
     width: 14px;
     height: 62px;
@@ -7485,7 +7240,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
 }
 
-/* Metallic Clasp */
+
 .lanyard-clasp {
     width: 28px;
     height: 18px;
@@ -7498,7 +7253,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     z-index: 3;
 }
 
-/* Luxury Hanging ID Badge Card */
+
 .lanyard-card {
     position: relative;
     width: 100%;
@@ -7522,7 +7277,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
         0 0 42px rgba(243, 210, 122, 0.28);
 }
 
-/* Top Punch Hole Slot */
+
 .lanyard-card__slot {
     width: 44px;
     height: 6px;
@@ -7532,7 +7287,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     border: 1px solid rgba(202, 163, 78, 0.38);
 }
 
-/* Warm Golden Backlit Portrait Frame */
+
 .lanyard-card__photo {
     position: relative;
     border-radius: 0.9rem;
@@ -7555,7 +7310,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     display: block;
 }
 
-/* Badge Info Footer */
+
 .lanyard-card__meta {
     margin-top: 0.85rem;
     padding-top: 0.7rem;
@@ -7611,7 +7366,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     margin-top: 0.15rem;
 }
 
-/* Interactive Specular Glare */
+
 .lanyard-card__glare {
     position: absolute;
     inset: 0;
@@ -7629,7 +7384,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     opacity: 1;
 }
 
-/* Bright (Light) Mode Luxury Card Overrides */
+
 :root:not([data-theme="dark"]) .lanyard-card {
     background: linear-gradient(160deg, rgba(255, 253, 248, 0.96) 0%, rgba(246, 237, 218, 0.94) 100%);
     border-color: rgba(138, 86, 0, 0.36);
@@ -7672,16 +7427,6 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     }
 }
 
-
-
-
-
-
-/* ============================================================
-21. STANDALONE CINEMATIC INTRO PAGE (Loading -> Cover -> Portfolio)
-============================================================ */
-
-/* --- A. Kinetic Preloader (Pure Black + Top-Left % + Laser Blast) --- */
 .preloader__curtain--top,
 .preloader__curtain--bottom {
     background: #000000 !important;
@@ -7778,7 +7523,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     transition: width 0.08s linear;
 }
 
-/* 100% Horizontal Glitch + Gold Laser Streak */
+
 .preloader__flash {
     position: absolute;
     left: 50%;
@@ -7820,7 +7565,7 @@ MICRO MOTION GRAPHICS (Arch Data-Flow · SVG Check · Voice Wave)
     100% { width: 120vw; opacity: 0; height: 1px; }
 }
 
-/* --- B. Hide Main Portfolio UI While Standalone Intro Cover Is Active --- */
+
 body.is-intro-active {
     overflow: hidden !important;
 }
@@ -7834,7 +7579,7 @@ body.is-intro-active .scrollup {
     visibility: hidden !important;
 }
 
-/* --- C. Dedicated Full-Screen Intro Cover Page (100% Solid #000000 Void) --- */
+
 .intro-page {
     position: fixed;
     inset: 0;
@@ -7854,7 +7599,7 @@ body.is-intro-active .scrollup {
         opacity 0.65s ease;
 }
 
-/* Bottom Golden Edge Accent as Cover Page Lifts Up */
+
 .intro-page::after {
     content: '';
     position: absolute;
@@ -7874,7 +7619,7 @@ body.is-intro-active .scrollup {
     pointer-events: none;
 }
 
-/* 60fps Drifting Golden Bokeh & Dust Canvas */
+
 .intro-sparks {
     position: absolute;
     inset: 0;
@@ -7884,7 +7629,7 @@ body.is-intro-active .scrollup {
     pointer-events: none;
 }
 
-/* Architectural Obsidian Facets + Razor Gold Laser X */
+
 .intro-geo-svg {
     position: absolute;
     inset: 0;
@@ -7945,7 +7690,7 @@ body.is-intro-active .scrollup {
     to   { stroke-dashoffset: 0; }
 }
 
-/* Minimal Luxury Studio Top Bar (Only on Intro Page) */
+
 .intro-topbar {
     position: relative;
     z-index: 8;
@@ -8034,7 +7779,7 @@ body.is-intro-active .scrollup {
     transform: translateX(3px);
 }
 
-/* Main Split Stage */
+
 .intro-stage {
     position: relative;
     z-index: 6;
@@ -8050,7 +7795,7 @@ body.is-intro-active .scrollup {
     min-height: 0;
 }
 
-/* Left Column: Bold Editorial Identity */
+
 .intro-copy {
     display: flex;
     flex-direction: column;
@@ -8105,7 +7850,7 @@ body.is-intro-active .scrollup {
     transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.36s, opacity 0.65s ease 0.36s;
 }
 
-/* Inline Editorial Stats (Clean, Zero Bottom Overlap!) */
+
 .intro-metrics {
     display: flex;
     align-items: center;
@@ -8148,7 +7893,7 @@ body.is-intro-active .scrollup {
     background: linear-gradient(180deg, transparent, rgba(202, 163, 78, 0.4), transparent);
 }
 
-/* Primary & Secondary CTAs */
+
 .intro-actions {
     display: flex;
     align-items: center;
@@ -8225,7 +7970,7 @@ body.is-intro-active .scrollup {
     transform: translateY(-3px);
 }
 
-/* Right Column: Seamless Studio Portrait (../assets/images/my photos.jpeg on Pure Black) */
+
 .intro-portrait-col {
     position: relative;
     display: flex;
@@ -8234,7 +7979,7 @@ body.is-intro-active .scrollup {
     height: clamp(350px, 68dvh, 620px);
 }
 
-/* Rotating Golden Tech Orbital Ring Behind Portrait */
+
 .intro-orbit-ring {
     position: absolute;
     width: min(470px, 88%);
@@ -8277,7 +8022,7 @@ body.is-intro-active .scrollup {
 @keyframes introOrbitCW  { to { transform: rotate(360deg); } }
 @keyframes introOrbitCCW { to { transform: rotate(-360deg); } }
 
-/* Warm Golden Studio Backlight Aura */
+
 .intro-portrait-glow {
     position: absolute;
     width: min(500px, 95%);
@@ -8302,7 +8047,7 @@ body.is-intro-active .scrollup {
     50%      { transform: scale(1.07); opacity: 1; }
 }
 
-/* Portrait Container with Seamless Radial/Bottom Feather (Zero Box Edge!) */
+
 .intro-portrait-wrap {
     position: relative;
     z-index: 4;
@@ -8332,7 +8077,7 @@ body.is-intro-active .scrollup {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    /* Smoothly dissolves black edges & chest bottom into #000000 with zero hard line */
+    
     -webkit-mask-image:
         radial-gradient(ellipse 52% 60% at 50% 44%, #000 58%, rgba(0, 0, 0, 0.72) 76%, transparent 98%);
     mask-image:
@@ -8350,7 +8095,7 @@ body.is-intro-active .scrollup {
     transition: transform 0.22s ease-out;
 }
 
-/* Subtle Golden Studio Sheen Gliding Across Portrait (Screen Blend — Never Blocks Face) */
+
 .intro-portrait-sheen {
     position: absolute;
     inset: 0;
@@ -8388,7 +8133,7 @@ body.is-intro-active .scrollup {
     100% { left: 160%; opacity: 0; }
 }
 
-/* Bottom Minimal Scroll/Click Prompt (Zero Clutter, Zero Overlap) */
+
 .intro-footer {
     position: relative;
     z-index: 8;
@@ -8456,7 +8201,7 @@ body.is-intro-active .scrollup {
     100% { opacity: 0; transform: translate(-50%, 8px); }
 }
 
-/* --- D. Responsive Layout (Tablet · Fold · Mobile 360px+) --- */
+
 @media (max-width: 960px) {
     .intro-page {
         overflow-y: auto;
@@ -8601,10 +8346,6 @@ body.is-intro-active .scrollup {
     backdrop-filter: blur(10px);
 }
 
-
-/* ============================================================
-ACTIVITY SECTION — LEFT ALIGNMENT & VISIBLE HEADING FIX
-============================================================ */
 .activity__head {
     display: flex;
     flex-direction: column;
@@ -8642,7 +8383,7 @@ ACTIVITY SECTION — LEFT ALIGNMENT & VISIBLE HEADING FIX
     text-align: left;
 }
 
-/* ScrollReveal + clip-path clash hatao taaki 'GitHub Contributions' kabhi hide na ho */
+
 .section__title.lux-typo {
     clip-path: none !important;
     letter-spacing: -0.01em !important;
@@ -8652,7 +8393,7 @@ ACTIVITY SECTION — LEFT ALIGNMENT & VISIBLE HEADING FIX
     transform: none !important;
 }
 
-/* Profile stats boxes card ke andar fit rahein (right edge cut na ho) */
+
 .gh-profile-card {
     overflow: hidden;
 }
@@ -8668,26 +8409,10 @@ ACTIVITY SECTION — LEFT ALIGNMENT & VISIBLE HEADING FIX
 }
 
 
-
-
-
-
-
-
-
-
-
-/* ============================================================
-PERFORMANCE & 60FPS GPU SMOOTHNESS OPTIMIZATION
-============================================================ */
-
-/* 1. Pause background 4K season rendering completely while Intro Cover is active */
 body.is-intro-active .season-bg {
     visibility: hidden;
 }
 
-/* 2. Remove heavy live backdrop-filter from 16 moving 3D globe pills & 20+ scrolling cards
-      (Stops GPU from re-blurring animated canvas behind every card at 60fps) */
 .globe-node {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -8723,7 +8448,7 @@ body.is-intro-active .season-bg {
     background: rgba(255, 253, 248, 0.94);
 }
 
-/* 3. Stop expensive continuous box-shadow & SVG drop-shadow repaints */
+
 .about__img {
     animation: none !important;
     box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32), 0 0 24px rgba(202, 163, 78, 0.28);
@@ -8737,24 +8462,13 @@ body.is-intro-active .season-bg {
     filter: none !important;
 }
 
-/* 4. Promote fixed background & floating bars to clean GPU layers */
+
 .season-bg,
 .ai-island__pill,
 .header {
     transform: translateZ(0);
 }
 
-
-
-
-
-
-
-
-
-/* ============================================================
-22. AGENTIC AI CONCIERGE v2 (MULTI-TURN + UI CONTROL + CHIPS)
-============================================================ */
 .ai-agent-bar {
     display: flex;
     align-items: center;
@@ -8823,7 +8537,7 @@ body.is-intro-active .season-bg {
     display: inline-flex;
 }
 
-/* Scrollable Multi-Turn Conversation Thread */
+
 .ai-thread {
     display: flex;
     flex-direction: column;
@@ -8911,7 +8625,7 @@ body.is-intro-active .season-bg {
     margin-top: 0.22rem;
 }
 
-/* Thinking 3-Dot Pulse */
+
 .ai-thinking {
     display: inline-flex;
     align-items: center;
@@ -8935,7 +8649,7 @@ body.is-intro-active .season-bg {
     40%           { transform: scale(1); opacity: 1; }
 }
 
-/* Executed Agent Action Pill inside AI Bubble */
+
 .ai-exec-pill {
     display: inline-flex;
     align-items: center;
@@ -8951,7 +8665,7 @@ body.is-intro-active .season-bg {
     letter-spacing: 0.04em;
 }
 
-/* Inline Action + Replay/Copy Row under AI Message */
+
 .ai-msg__foot {
     display: flex;
     align-items: center;
@@ -8988,7 +8702,7 @@ body.is-intro-active .season-bg {
     color: #fff9ee;
 }
 
-/* Dynamic Contextual Follow-Up Chips */
+
 .ai-dyn-chips {
     display: flex;
     flex-wrap: wrap;
@@ -9017,7 +8731,7 @@ body.is-intro-active .season-bg {
     transform: translateY(-1px);
 }
 
-/* Bright Mode High-Contrast Support */
+
 :root:not([data-theme="dark"]) .ai-agent-bar {
     background: rgba(138, 86, 0, 0.08);
     border-color: rgba(138, 86, 0, 0.24);
@@ -9083,13 +8797,6 @@ body.is-intro-active .season-bg {
     }
 }
 
-
-
-
-
-/* ============================================================
-AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
-============================================================ */
 .ai-island.is-open .ai-island__panel {
     display: flex;
     flex-direction: column;
@@ -9136,7 +8843,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     overscroll-behavior: contain;
 }
 
-/* Chips single compact row mein rahenge taaki vertical space bache */
+
 .ai-dyn-chips {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -9159,12 +8866,6 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     }
 }
 
-
-
-
-/* ============================================================
-23. AGENTIC AI v3 — RECRUITER/TECH MODE + HANDS-FREE VOICE CALL
-============================================================ */
 .ai-mini-btn--call {
     border-color: rgba(34, 197, 94, 0.42);
     color: #86efac;
@@ -9223,7 +8924,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     font-weight: 600;
 }
 
-/* Bright Mode Support */
+
 :root:not([data-theme="dark"]) .ai-mini-btn--call {
     border-color: rgba(21, 128, 61, 0.38);
     color: #15803d;
@@ -9250,11 +8951,6 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     color: #7a4b00;
 }
 
-
-
-/* ============================================================
-24. AGENTIC AI v3 — STEP 4: AMBIENT SECTION WHISPER NUDGES
-============================================================ */
 .ai-whisper {
     position: absolute;
     bottom: calc(100% + 10px);
@@ -9328,7 +9024,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     color: #fff;
 }
 
-/* Bright Mode Support */
+
 :root:not([data-theme="dark"]) .ai-whisper {
     background: rgba(255, 250, 240, 0.96);
     border-color: rgba(138, 86, 0, 0.36);
@@ -9345,13 +9041,6 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     color: #5c4627;
 }
 
-
-
-/* ============================================================
-25. AGENTIC AI v3 — UNIVERSAL FLUID RESPONSIVE (ALL PHONES)
-============================================================ */
-
-/* Centered Anchor: Closed pill compact rahega, Open panel har screen mein fit hoga */
 .ai-island {
     left: 50% !important;
     right: auto !important;
@@ -9374,7 +9063,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     max-width: calc(100vw - 16px) !important;
 }
 
-/* Top Agent Bar: Call, Stop, Email, Clear sab 100% visible rahenge */
+
 .ai-agent-bar {
     flex-wrap: wrap !important;
     gap: 0.4rem !important;
@@ -9390,7 +9079,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     white-space: nowrap !important;
 }
 
-/* Suggestion Chips: Horizontal smooth swipe, zero clipping */
+
 .ai-dyn-chips {
     display: flex !important;
     flex-wrap: nowrap !important;
@@ -9410,7 +9099,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     white-space: nowrap !important;
 }
 
-/* Mobile & Tablet Adjustments (320px – 768px) */
+
 @media (max-width: 768px) {
     .ai-island.is-open .ai-island__panel {
         max-height: calc(100dvh - 125px) !important;
@@ -9463,7 +9152,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     }
 }
 
-/* Extra-Compact Phones (320px – 360px) */
+
 @media (max-width: 360px) {
     .ai-island__pill {
         gap: 0.25rem !important;
@@ -9476,15 +9165,6 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     }
 }
 
-
-
-
-
-
-
-/* ============================================================
-27. ABOUT ME — ROYAL COLLECTOR'S EDITION 3D BOOK & RESPONSIVE SPREAD
-============================================================ */
 @keyframes skBookFloat {
     0%, 100% { transform: rotateY(-18deg) rotateX(4deg) translateY(0px); }
     50%      { transform: rotateY(-13deg) rotateX(2deg) translateY(-9px); }
@@ -9708,7 +9388,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     animation: skHintGlow 2.8s ease-in-out infinite;
 }
 
-/* Fullscreen 3D Open Book Modal */
+
 .book-stage {
     position: fixed;
     inset: 0;
@@ -9733,6 +9413,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     position: absolute;
     inset: 0;
     background: radial-gradient(circle at 50% 46%, rgba(32, 24, 14, 0.88) 0%, rgba(5, 6, 9, 0.95) 75%);
+    -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
 }
 
@@ -9771,7 +9452,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Desktop Two-Page Spread Shift */
+
 @media (min-width: 780px) {
     .flipbook[data-step="1"],
     .flipbook[data-step="2"] {
@@ -9806,7 +9487,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     transform: rotateY(-180deg);
 }
 
-/* Mobile Single-Page Mode: Prevent flipped left page from sticking off-screen */
+
 @media (max-width: 779px) {
     .flipbook {
         width: min(350px, 90vw);
@@ -9823,7 +9504,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
         display: none;
     }
 
-    /* Mobile Single-Page Reader Card (Shows active single page 01, 02, 03, or 04 cleanly) */
+    
     .flipbook.is-mobile-reader .flipbook__leaf,
     .flipbook.is-mobile-reader .flipbook__base-right {
         display: none;
@@ -10115,9 +9796,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     text-align: center;
 }
 
-/* ============================================================
-27. ABOUT ME — ROYAL 3D BOOK & RESPONSIVE READER
-============================================================ */
+
 @keyframes skBookFloat {
     0%, 100% { transform: rotateY(-18deg) rotateX(4deg) translateY(0px); }
     50%      { transform: rotateY(-13deg) rotateX(2deg) translateY(-9px); }
@@ -10302,7 +9981,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     animation: skHintGlow 2.8s ease-in-out infinite;
 }
 
-/* Open Book Modal */
+
 .book-stage {
     position: fixed;
     inset: 0;
@@ -10327,6 +10006,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     position: absolute;
     inset: 0;
     background: radial-gradient(circle at 50% 46%, rgba(32, 24, 14, 0.88) 0%, rgba(5, 6, 9, 0.95) 75%);
+    -webkit-backdrop-filter: blur(16px);
     backdrop-filter: blur(16px);
 }
 
@@ -10676,9 +10356,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     color: #e2f1f8;
 }
 
-/* ============================================================
-28. STARTING PAGE — 100% RESPONSIVE STUDIO DESK & PORTRAIT
-============================================================ */
+
 @keyframes skStageRise {
     0%   { opacity: 0; transform: translateY(20px); }
     100% { opacity: 1; transform: translateY(0); }
@@ -10733,7 +10411,7 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
     user-select: none;
 }
 
-/* Override any legacy order:-1 or fixed clipping on Mobile & Tablet */
+
 @media (max-width: 1024px) {
     .sk-splash-grid-responsive {
         display: flex !important;
@@ -11243,13 +10921,6 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
 }
 
 
-
-
-
-
-/* ============================================================
-29. SKILLS — GOLDEN-BROWN NEURAL SKILL CONSTELLATION
-============================================================ */
 @keyframes skSynapsePulse {
     0%   { stroke-dashoffset: 48; }
     100% { stroke-dashoffset: 0; }
@@ -11588,13 +11259,6 @@ AI PANEL HEIGHT LOCK — CLOSE (X) BUTTON ALWAYS VISIBLE
 }
 
 
-
-
-
-
-/* ============================================================
-30. PROJECTS — LIVE ML SALARY PREDICTION DEMO (IBM AI)
-============================================================ */
 .sk-ml-sandbox {
     width: 100%;
     max-width: 1140px;
