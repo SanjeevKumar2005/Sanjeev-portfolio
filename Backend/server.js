@@ -189,9 +189,11 @@ app.post('/api/contact', contactSpamLimiter, async (req, res) => {
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({
-                    from: 'Portfolio Contact <onboarding@resend.dev>',
+                    from: 'Sanjeev Portfolio <onboarding@resend.dev>',
                     to: [process.env.RECEIVER_EMAIL || 'sanjeevksingh.dev@gmail.com'],
+                    ...(email.includes('@') ? { reply_to: email } : {}),
                     subject: `New Portfolio Message from ${name}`,
+
                     html: `
                         <h3>New Contact Message</h3>
                         <p><strong>Name:</strong> ${safe(name)}</p>
