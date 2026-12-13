@@ -904,6 +904,11 @@ function getPortfolioModels() {
     };
 }
 
+app.get('/api/health', (req, res) => {
+    res.status(200).json({ status: 'ok' });
+});
+
+
 app.post('/api/admin/verify', requireAdmin, (req, res) => {
     res.json({ success: true, message: 'Admin session authenticated.' });
 });
