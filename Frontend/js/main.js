@@ -4,6 +4,12 @@ MAIN.JS — Sanjeev Kumar Singh Portfolio (Complete Error-Free)
 
 'use strict';
 
+const IS_LOCAL = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const PORTFOLIO_API_BASE = IS_LOCAL
+    ? 'http://localhost:5000'
+    : 'https://sanjeev-portfolio-api.onrender.com';
+
+
 /* ============================================================
 1. CINEMATIC SPLIT-SHUTTER PRELOADER (Fast & Never Gets Stuck)
 ============================================================ */
@@ -207,7 +213,7 @@ if (contactForm) {
         if (formSuccess) formSuccess.style.display = 'none';
         if (formError)   formError.style.display   = 'none';
 
-        fetch('http://localhost:5000/api/contact', {
+                fetch(`${PORTFOLIO_API_BASE}/api/contact`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -216,9 +222,9 @@ if (contactForm) {
                 message: messageEl.value.trim()
             })
         })
-        .then(res => res.json())
-        .then(data => {
-            if (data.success) {
+        .then(async res => {
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data.success) {
                 if (formSuccess) formSuccess.style.display = 'flex';
                 contactForm.reset();
             } else if (formError) {
@@ -1100,7 +1106,7 @@ if (projectCards.length > 0 && projectsWrap) {
 14. AGENTIC AI CONCIERGE v3 — DEEP CONTROL + CALL + SMART PING
 ============================================================ */
 ;(function () {
-    const API_BASE    = 'http://localhost:5000';
+    const API_BASE    = PORTFOLIO_API_BASE;
     const EMAIL_ADDR  = 'sanjeevksingh.dev@gmail.com';
     const island      = document.getElementById('ai-island');
     const panel       = document.getElementById('ai-island-panel');
@@ -1133,7 +1139,7 @@ if (projectCards.length > 0 && projectsWrap) {
     if (!island || !toggleBtn || !paneChat) return;
 
     /* ----------------------------------------------------------
-       A. MULTI-TURN AGENTIC UI + PERSONA MODE + LIVE CALL BAR
+    A. MULTI-TURN AGENTIC UI + PERSONA MODE + LIVE CALL BAR
     ---------------------------------------------------------- */
     Array.from(paneChat.children).forEach(child => {
         if (child !== form) child.style.display = 'none';
@@ -1408,7 +1414,7 @@ if (projectCards.length > 0 && projectsWrap) {
     }
 
     /* ----------------------------------------------------------
-       C. SAFE FORMATTING + PAGE CONTEXT + DEEP UI EXECUTOR
+    C. SAFE FORMATTING + PAGE CONTEXT + DEEP UI EXECUTOR
     ---------------------------------------------------------- */
     function escapeHtml(str) {
         return String(str)
@@ -1716,7 +1722,7 @@ if (projectCards.length > 0 && projectsWrap) {
     }
 
     /* ----------------------------------------------------------
-       D. COLD-START SHIELD (MODE-AWARE + PAGE-AWARE + SMART PING)
+    D. COLD-START SHIELD (MODE-AWARE + PAGE-AWARE + SMART PING)
     ---------------------------------------------------------- */
     function buildSmartPingCommand(rawQuery) {
         const nameMatch = rawQuery.match(/\b(?:i am|i'm|this is|from)\s+([A-Z][a-z]+(?:\s+[A-Z][a-z]+)?)/);
@@ -2027,7 +2033,7 @@ if (projectCards.length > 0 && projectsWrap) {
     }
 
     /* ----------------------------------------------------------
-       E. RENDER BUBBLES, STREAMING & SESSIONSTORAGE MEMORY
+    E. RENDER BUBBLES, STREAMING & SESSIONSTORAGE MEMORY
     ---------------------------------------------------------- */
     function scrollThreadBottom() {
         threadEl.scrollTop = threadEl.scrollHeight;
@@ -2214,7 +2220,7 @@ if (projectCards.length > 0 && projectsWrap) {
     }
 
     /* ----------------------------------------------------------
-       F. ASK BACKEND AI + TRIPLE-SAFE INPUT SUBMIT HANDLER
+    F. ASK BACKEND AI + TRIPLE-SAFE INPUT SUBMIT HANDLER
     ---------------------------------------------------------- */
     async function fetchWithTimeout(url, options, ms = 8500) {
         const ctrl = new AbortController();
@@ -2304,7 +2310,7 @@ if (projectCards.length > 0 && projectsWrap) {
     }
 
     /* ----------------------------------------------------------
-       G. TABS, PANEL FOCUS FIX, SEASON PILL, METRICS & PING
+    G. TABS, PANEL FOCUS FIX, SEASON PILL, METRICS & PING
     ---------------------------------------------------------- */
     function switchTab(name) {
         if (name !== 'chat') stopSpeaking(true);
@@ -2438,7 +2444,7 @@ if (projectCards.length > 0 && projectsWrap) {
 15. 5-IN-1 SUITE (JD Match, Visitor Wall, Arch, CLI, 3D Tilt)
 ============================================================ */
 ;(function () {
-    const API_BASE = 'http://localhost:5000';
+    const API_BASE = PORTFOLIO_API_BASE;
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
     /* --- JD Match Analyzer --- */
@@ -2604,7 +2610,7 @@ if (projectCards.length > 0 && projectsWrap) {
     if (archModal) archModal.addEventListener('click', e => { if (e.target === archModal) closeArch(); });
 
           /* --- Developer Terminal (Ctrl + `) + Secret Owner Admin Mode --- */
-    const ADMIN_API_BASE = 'http://localhost:5000';
+    const ADMIN_API_BASE = PORTFOLIO_API_BASE;
     const term      = document.getElementById('dev-term');
     const termOpen  = document.getElementById('open-terminal-btn');
     const termClose = document.getElementById('dev-term-close');
