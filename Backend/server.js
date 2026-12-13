@@ -168,46 +168,52 @@ app.post('/api/contact', contactSpamLimiter, async (req, res) => {
 
         const newContact = new Contact({ name, email, message });
 
-            await newContact.save();
+                    await newContact.save();
 
-            const transporter = nodemailer.createTransport({
-                service: 'gmail',
-                auth: {
-                    user: process.env.EMAIL_USER,
-                    pass: process.env.EMAIL_PASS,
+        // 1. Pehle turant frontend ko response bhejo — ab "Sending..." kabhi stuck nahi hoga
+        res.status(201).json({
+            success: true,
+            message: 'Message sent successfully!'
+        });
+
+        // 2. Background mein HTTPS API (Resend) se Gmail par instant alert bhejo
+        if (process.env.RESEND_API_KEY) {
+            const safe = (str) => String(str || '').replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[m]));
+
+            fetch('https://api.resend.com/emails', {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+                    'Content-Type': 'application/json'
                 },
-            });
-
-            const mailOptions = {
-                from: process.env.EMAIL_USER,
-                to: process.env.EMAIL_TO,
-                subject: `New Portfolio Message from ${name}`,
-                text: `You received a new message.\n\nName: ${name}\nEmail: ${email}\nMessage: ${message}`,
-            };
-
-            try {
-                await transporter.sendMail(mailOptions);
-                console.log('✅ Email sent successfully to Gmail!');
-            } catch (emailError) {
-                console.error('❌ Email sending failed:', emailError);
-            }
-
-            res.status(201).json({ success: true, message: 'Message saved and email sent!' });
-        } catch (error) {
-            console.error(error);
-            res.status(500).json({ success: false, message: 'Server Error' });
+                body: JSON.stringify({
+                    from: 'Portfolio Contact <onboarding@resend.dev>',
+                    to: [process.env.RECEIVER_EMAIL || 'sanjeevksingh.dev@gmail.com'],
+                    subject: `New Portfolio Message from ${name}`,
+                    html: `
+                        <h3>New Contact Message</h3>
+                        <p><strong>Name:</strong> ${safe(name)}</p>
+                        <p><strong>Email:</strong> ${safe(email)}</p>
+                        <p><strong>Message:</strong><br/>${safe(message).replace(/\n/g, '<br/>')}</p>
+                    `
+                })
+            })
+            .then(async (r) => {
+                if (!r.ok) console.error('Resend Email Error:', await r.text());
+                else console.log('Email alert sent via Resend!');
+            })
+            .catch((err) => console.error('Email Background Error:', err.message));
+        }
+    } catch (error) {
+        console.error('Contact Error:', error);
+        if (!res.headersSent) {
+            res.status(500).json({ success: false, message: 'Server error' });
         }
     }
-);
-
-app.get('/api/projects', async (req, res) => {
-    try {
-        const projects = await Project.find();
-        res.json({ success: true, data: projects });
-    } catch (error) {
-        res.status(500).json({ success: false, message: 'Server Error' });
-    }
 });
+
 
 // ==========================================
 // 5. LIVE METRICS ROUTES (MongoDB)
