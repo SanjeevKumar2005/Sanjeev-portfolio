@@ -2410,10 +2410,11 @@ if (projectCards.length > 0 && projectsWrap) {
             e.preventDefault();
             if (!pingName || !pingEmail || !pingMsg) return;
             const payload = { name: pingName.value.trim(), email: pingEmail.value.trim(), message: pingMsg.value.trim() };
-            if (payload.message.length < 10) {
-                if (pingStatus) { pingStatus.className = 'ai-ping-status is-err'; pingStatus.textContent = 'Min 10 characters required.'; }
-                return;
+            if (!payload.message) {
+            if (pingStatus) { pingStatus.className = 'ai-ping-status is-err'; pingStatus.textContent = 'Please write a message.'; }
+            return;
             }
+
             if (pingBtn) pingBtn.disabled = true;
             if (pingStatus) { pingStatus.className = 'ai-ping-status'; pingStatus.textContent = 'Sending to MongoDB & Gmail...'; }
 

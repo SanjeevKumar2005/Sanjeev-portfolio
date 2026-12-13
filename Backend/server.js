@@ -11,6 +11,7 @@ const jwt = require('jsonwebtoken');
 require('dotenv').config();
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
 
 // ==========================================
@@ -127,23 +128,46 @@ app.get('/api/admin/messages', verifyToken, async (req, res) => {
     }
 });
 
-app.post('/api/contact',
-    strictLimiter,
-    [
-        body('name').trim().notEmpty().withMessage('Name is required'),
-        body('email').trim().isEmail().withMessage('Please provide a valid email'),
-        body('message').trim().isLength({ min: 10 }).withMessage('Message must be at least 10 characters')
-    ],
-    async (req, res) => {
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(400).json({ success: false, errors: errors.array() });
+
+const contactSpamLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 5, // 1 IP se 15 min mein max 5 messages
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: { success: false, message: 'Too many messages sent. Please try again after 15 minutes.' }
+});
+
+app.post('/api/contact', contactSpamLimiter, async (req, res) => {
+    try {
+        const name    = String(req.body.name || 'Visitor').trim().slice(0, 100) || 'Visitor';
+        const email   = String(req.body.email || 'Not provided').trim().slice(0, 150) || 'Not provided';
+        const message = String(req.body.message || '').trim();
+
+        if (!message) {
+            return res.status(400).json({ success: false, message: 'Message cannot be empty.' });
         }
 
-        try {
-            const { name, email, message } = req.body;
+        if (message.length > 2000) {
+            return res.status(400).json({ success: false, message: 'Message is too long (max 2000 characters).' });
+        }
 
-            const newContact = new Contact({ name, email, message });
+        // Same message 30 min mein 2 baar se zyada repeat hone par block
+        const thirtyMinsAgo = Date.now() - 30 * 60 * 1000;
+        const recentMsgs = await Contact.find().sort({ _id: -1 }).limit(20).select('message').lean();
+        const repeatCount = recentMsgs.filter(m => {
+            const msgTime = m._id && typeof m._id.getTimestamp === 'function' ? m._id.getTimestamp().getTime() : 0;
+            return msgTime >= thirtyMinsAgo && String(m.message || '').trim().toLowerCase() === message.toLowerCase();
+        }).length;
+
+        if (repeatCount >= 2) {
+            return res.status(429).json({
+                success: false,
+                message: 'Duplicate message detected. Please avoid sending the same message repeatedly.'
+            });
+        }
+
+        const newContact = new Contact({ name, email, message });
+
             await newContact.save();
 
             const transporter = nodemailer.createTransport({
