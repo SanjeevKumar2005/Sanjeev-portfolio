@@ -81,7 +81,7 @@ const PORTFOLIO_API_BASE = IS_LOCAL
     setTimeout(() => {
         clearInterval(timer);
         finishPreloader();
-    }, 3200);
+    }, 1200);
 })();
 
 /* ============================================================
@@ -4222,7 +4222,7 @@ document.querySelectorAll('.exp-card').forEach(card => {
 21. STANDALONE CINEMATIC INTRO PAGE (Loading -> Cover -> Portfolio)
 ============================================================ */
 ;(function () {
-    const INTRO_PHOTO = 'assets/images/my photos.jpeg';
+    const INTRO_PHOTO = 'assets/images/my-photos.jpeg';
     const FALLBACK_PHOTO = 'assets/images/My passport size photo.png';
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -4542,7 +4542,9 @@ document.querySelectorAll('.exp-card').forEach(card => {
         const ctx = spCanvas.getContext('2d');
         let w = 0, h = 0, dpr = 1;
 
-        const sparks = Array.from({ length: 44 }, () => {
+        const sparkCount = window.innerWidth < 768 ? 16 : 44;
+        const sparks = Array.from({ length: sparkCount }, () => {
+
             const depth = Math.random();
             return {
                 x: Math.random(),
@@ -4894,8 +4896,9 @@ document.querySelectorAll('.exp-card').forEach(card => {
         });
 
         const gridParent = leftCol.parentElement;
-        const portraitImg = Array.from(splashRoot.querySelectorAll('img')).find(img => img.getBoundingClientRect().width > 70);
-        const photoSrc = portraitImg ? (portraitImg.getAttribute('src') || 'assets/images/My passport size photo.png') : 'assets/images/My passport size photo.png';
+        const portraitImg = splashRoot.querySelector('#intro-portrait-img') || Array.from(splashRoot.querySelectorAll('img')).find(img => img.getBoundingClientRect().width > 70);
+        const photoSrc = portraitImg ? (portraitImg.getAttribute('src') || 'assets/images/my-photos.jpeg') : 'assets/images/my-photos.jpeg';
+
 
         let rightCol = Array.from(gridParent ? gridParent.children : []).find(el => el !== leftCol) || (portraitImg && portraitImg.parentElement);
         if (!rightCol || rightCol === splashRoot) return;
@@ -4911,7 +4914,7 @@ document.querySelectorAll('.exp-card').forEach(card => {
         stage.innerHTML = `
             <div class="sk-portrait-hero">
                 <div class="sk-portrait-hero__inner">
-                    <img src="${photoSrc}" alt="Sanjeev Kumar Singh" />
+                    <img src="${photoSrc}" alt="Sanjeev Kumar Singh" fetchpriority="high" onerror="this.onerror=null;this.src='assets/images/My passport size photo.png';" />
                     <span class="sk-portrait-hero__badge">SANJEEV · AI/ML &amp; DEV</span>
                 </div>
             </div>
